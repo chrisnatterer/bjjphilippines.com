@@ -169,7 +169,7 @@ def home_card(c: dict) -> str:
     btn = "btn btn-red" if pop else "btn btn-line"
     return (f'<div class="{cls}">{flag}<span class="label">{esc(HOME_SECTION)}</span><b>{big}</b>'
             f'<span class="label" style="color:var(--text)">{plan}</span><p>{desc}</p>'
-            f'<a href="/contact/" class="{btn}">Sign up</a></div>')
+            f'<a href="/start/" class="{btn}">Sign up</a></div>')
 
 
 def build_home(data: dict) -> str:

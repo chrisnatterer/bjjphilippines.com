@@ -41,6 +41,15 @@ The Schedule tab's **Type** column (E) is a **strict dropdown** — a coach can'
 2. **`scripts/sync_schedule.py`** (so it renders right, not silently defaulted to BJJ): add the lower-cased label to `TYPE_MAP` and a `TYPES[key]` entry (legend + Tailwind colour classes; CDN JIT generates any hue).
 3. **`scripts/build_schedule.py` `GROUPS`**: add the key to the Grappling or Striking tab (unlisted keys fall into Grappling).
 
+## Trial sign-ups (`/start/`)
+Every "Start training" / "Book a first class" / homepage "Sign up" button points to `/start/` (the homepage price-card links come from `build_rates.py`).
+- **Picking a class:** `js/start.js` lists the beginner sessions for the next 14 days from `data/schedule.json`. A beginner class is one whose title contains "beginner" or "fundamental", excluding kids classes. Location uses the same `- Wack Wack` title rule as the schedule.
+- **Details form:** name, phone and email, plus a hidden honeypot field to catch bots.
+- **Sending the sign-up:** the form POSTs to the Cloudflare Pages Function `functions/api/register.js`. It re-validates the class against `schedule.json` and appends a row to the **KMA Trial Sign-ups** sheet (`1xmC6xFMVFSiM_GUfaFIdd_jyHCnNcCy6ZHwRamSZgB0`, tab `Sign-ups`, Status dropdown in col K).
+- **Google access:** it signs in as the `kma-sheet-sync` service account. Its JSON key lives in the Pages secret `GOOGLE_SERVICE_ACCOUNT_JSON`, which is set in the Cloudflare dashboard (the local `CLOUDFLARE_API_TOKEN` has no Pages permission).
+- **Local test:** preview config `pages` (`wrangler pages dev`, port 8788) with a gitignored `.dev.vars`.
+- **Not built yet:** confirmation/reminder emails and the coach notification.
+
 ## Structure
 - `/ranks/` — Belt rank pages (white, blue, purple, brown, black, juniors)
 - `/coaches/` — Coach profiles
