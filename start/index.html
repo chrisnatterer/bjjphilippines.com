@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your First Class | KMA Fitness &amp; Martial Arts</title>
+  <meta name="description" content="Book a beginners BJJ class at KMA Makati or Wack Wack. Pick a class, leave your name, phone and email, and we will see you on the mat.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Book Your First Class | KMA Fitness &amp; Martial Arts">
+  <meta property="og:description" content="Book a beginners BJJ class at KMA Makati or Wack Wack.">
+  <meta property="og:url" content="https://bjjphilippines.com/start/">
+  <meta property="og:site_name" content="KMA Fitness &amp; Martial Arts">
+  <meta property="og:image" content="https://bjjphilippines.com/images/openmat-christmas-2025.JPG">
+
+  <link rel="icon" type="image/png" href="/favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/tw-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="font-body text-warm-dark bg-ink">
+  <nav id="nav">
+  <div class="kma-wrap">
+    <a href="/" class="kma-logo">KMA<span>.</span></a>
+    <div class="kma-links"><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/">Ranks</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">Wack Wack</a></div>
+    <a href="/start/" class="kma-btn">Start training</a>
+    <button class="kma-menu-btn" id="menu-toggle" aria-label="Open menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</nav>
+<div id="mobile-menu" aria-hidden="true">
+  <button class="kma-menu-btn" id="menu-close" aria-label="Close menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg></button>
+  <a class="m" href="/schedule/">Schedule</a>
+  <a class="m" href="/rates/">Rates</a>
+  <a class="m" href="/ranks/">Ranks</a>
+  <a class="m" href="/about/">About</a>
+  <a class="m" href="/contact/">Contact</a>
+  <a class="m" href="/locations/wack-wack/">Wack Wack</a>
+  <a href="/start/" class="kma-btn">Start training</a>
+</div>
+
+  <main>
+<div class="pt-20">
+
+<!-- Hero -->
+<section class="relative py-24 bg-night overflow-hidden grain">
+  <div class="absolute inset-0 opacity-20">
+    <img src="/images/Nogi%20and%20Gi%20noon%20class.JPG" alt="" class="w-full h-full object-cover">
+  </div>
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
+    <p class="text-gold font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Start training</p>
+    <h1 class="font-display text-5xl sm:text-6xl font-extrabold text-cream mb-4">Book your first class</h1>
+    <p class="text-cream/60 text-lg max-w-2xl mx-auto">Pick a beginners class, leave your details, and we'll see you on the mat. No experience needed.</p>
+  </div>
+</section>
+
+<section class="py-16 bg-ink">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+
+    <!-- Step 1: choose a class (filled in by /js/start.js from /data/schedule.json) -->
+    <div id="step-class">
+      <div class="flex items-baseline gap-3 mb-6">
+        <span class="text-accent font-display font-bold text-sm uppercase tracking-[0.2em]">Step 1</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-dark">Choose a class</h2>
+      </div>
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Location" id="loc-filter"></div>
+      <div id="class-list" class="space-y-3" aria-live="polite">
+        <p class="text-warm-gray">Loading classes&hellip;</p>
+      </div>
+      <noscript><p class="text-warm-gray">Please enable JavaScript to book online, or <a href="/contact/" class="text-accent">contact us</a> to book a class.</p></noscript>
+    </div>
+
+    <!-- Step 2: details -->
+    <form id="step-details" class="hidden mt-12" novalidate>
+      <div class="flex items-baseline gap-3 mb-6">
+        <span class="text-accent font-display font-bold text-sm uppercase tracking-[0.2em]">Step 2</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-warm-dark">Your details</h2>
+      </div>
+      <div id="chosen" class="bg-terracotta/10 border border-terracotta/40 p-4 mb-6 flex items-start justify-between gap-4"></div>
+      <div class="grid gap-5">
+        <label class="block">
+          <span class="block text-warm-gray text-sm mb-2">Full name</span>
+          <input name="name" type="text" autocomplete="name" required maxlength="100" class="w-full bg-surface border border-warm-light focus:border-terracotta outline-none px-4 py-3 text-warm-dark">
+        </label>
+        <label class="block">
+          <span class="block text-warm-gray text-sm mb-2">Mobile number</span>
+          <input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="0917 123 4567" class="w-full bg-surface border border-warm-light focus:border-terracotta outline-none px-4 py-3 text-warm-dark placeholder:text-warm-gray-light">
+        </label>
+        <label class="block">
+          <span class="block text-warm-gray text-sm mb-2">Email</span>
+          <input name="email" type="email" autocomplete="email" required maxlength="150" class="w-full bg-surface border border-warm-light focus:border-terracotta outline-none px-4 py-3 text-warm-dark">
+        </label>
+        <!-- Honeypot: humans never see or fill this -->
+        <label class="hidden" aria-hidden="true">Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p id="form-error" class="hidden mt-5 text-sm text-red-400" role="alert"></p>
+      <button type="submit" class="mt-8 w-full sm:w-auto bg-terracotta hover:bg-terracotta-light text-cream px-10 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors disabled:opacity-50">Book my class</button>
+      <p class="text-warm-gray-light text-xs mt-4">We only use your details to confirm your class and contact you about it.</p>
+    </form>
+
+    <!-- Done -->
+    <div id="step-done" class="hidden text-center py-8" tabindex="-1">
+      <p class="text-accent font-display font-bold text-sm uppercase tracking-[0.2em] mb-3">You're booked</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-warm-dark mb-4">See you on the mat</h2>
+      <p id="done-text" class="text-warm-gray max-w-lg mx-auto"></p>
+      <p class="text-warm-gray max-w-lg mx-auto mt-4">Bring comfortable workout clothes (a rash guard or t-shirt and shorts without zippers) and water. Arrive about 10 minutes early.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a id="done-loc" href="/contact/" class="inline-block border-2 border-warm-dark/15 hover:border-terracotta text-warm-dark hover:text-accent px-8 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Directions</a>
+        <a href="/schedule/" class="inline-block border-2 border-warm-dark/15 hover:border-terracotta text-warm-dark hover:text-accent px-8 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Full schedule</a>
+      </div>
+    </div>
+
+    <p class="text-warm-gray text-sm text-center mt-16">Looking for Muay Thai, Judo, kids classes or a private lesson? <a href="/contact/" class="text-accent hover:text-terracotta-light">Get in touch</a>.</p>
+  </div>
+</section>
+
+</div>
+  </main>
+
+  <footer class="kma-footer">
+  <div class="kma-wrap">
+    <div class="cols">
+      <div>
+        <a href="/" class="kma-logo">KMA<span>.</span></a>
+        <p style="max-width:380px">Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. Part of the international Team Fabricio BJJ family.</p>
+        <p style="margin-top:16px"><a href="https://www.facebook.com/pages/KMA-Fitness-Martial-Arts/250938388275949" target="_blank" rel="noopener" class="fb">Facebook &rsaquo;</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>Ground Floor Le Domaine, Tordesillas St, Salcedo Village, Makati City</li>
+          <li>(02) 8551-4449</li>
+          <li>Text: 0917 824 2420</li>
+          <li><a href="mailto:mail@bjjphilippines.com">mail@bjjphilippines.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Gym hours</h4>
+        <ul><li>Mon–Fri: 7am–9pm</li><li>Sat: 7am–7pm</li><li>Sun: 8am–5pm</li></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 KMA Fitness &amp; Martial Arts &middot; <a href="https://github.com/chrisnatterer/bjjphilippines.com/commit/dev" target="_blank" rel="noopener">dev</a></span>
+      <span><a href="/schedule/">Schedule</a> &nbsp;·&nbsp; <a href="/rates/">Rates</a> &nbsp;·&nbsp; <a href="/about/">About</a> &nbsp;·&nbsp; <a href="/contact/">Contact</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/js/start.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

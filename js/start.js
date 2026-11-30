@@ -1,0 +1,225 @@
+/*
+ * /start/ — book a first (beginners) class.
+ *
+ * Step 1 lists the upcoming beginner sessions for the next DAYS_AHEAD days,
+ * built from /data/schedule.json (the same sheet-backed file as /schedule/).
+ * A class counts as a beginner class when its title contains "beginner" or
+ * "fundamental" (and is not a kids class). Its location is Wack Wack when the
+ * title ends in "- Wack Wack", otherwise Makati — same rule as
+ * scripts/build_schedule.py.
+ *
+ * Step 2 collects name / phone / email and POSTs to /api/register
+ * (functions/api/register.js), which appends a row to the sign-up sheet.
+ */
+(function () {
+  "use strict";
+
+  var TZ = "Asia/Manila";
+  var DAYS_AHEAD = 14;
+  var MIN_LEAD_MIN = 60; // hide sessions starting in less than an hour
+  var DOW = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var LOCS = {
+    makati: { label: "Makati", sub: "Salcedo Village", href: "/contact/" },
+    wackwack: { label: "Wack Wack", sub: "Mandaluyong", href: "/locations/wack-wack/" },
+  };
+  var LOC_SUFFIX = /\s*[-–—]?\s*wack\s*wack\s*$/i;
+
+  var listEl = document.getElementById("class-list");
+  var filterEl = document.getElementById("loc-filter");
+  var form = document.getElementById("step-details");
+  var chosenEl = document.getElementById("chosen");
+  var errEl = document.getElementById("form-error");
+  var doneEl = document.getElementById("step-done");
+  var classStep = document.getElementById("step-class");
+
+  var sessions = [];
+  var filter = "all";
+  var selected = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function toMin(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm).trim());
+    return m ? +m[1] * 60 + +m[2] : null;
+  }
+
+  // Today's date in Manila as a UTC-midnight Date, plus minutes since midnight.
+  function manilaToday() {
+    var p = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hour12: false,
+    }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return {
+      date: new Date(Date.UTC(+p.year, +p.month - 1, +p.day)),
+      minutes: (+p.hour % 24) * 60 + +p.minute,
+    };
+  }
+
+  function isoDate(d) { return d.toISOString().slice(0, 10); }
+
+  function niceDate(d) {
+    return d.toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+  }
+
+  function isBeginner(c) {
+    var t = c.title || "";
+    return /beginner|fundamental/i.test(t) && !/kids?|junior|youth/i.test(t);
+  }
+
+  function buildSessions(data) {
+    var coaches = (data.meta && data.meta.coaches) || {};
+    var today = manilaToday();
+    var out = [];
+    (data.classes || []).filter(isBeginner).forEach(function (c) {
+      var start = toMin(c.start);
+      if (start == null || !(c.day in DOW)) return;
+      var loc = LOC_SUFFIX.test(c.title) ? "wackwack" : "makati";
+      var title = c.title.replace(LOC_SUFFIX, "").replace(/\s+/g, " ").trim();
+      var coach = (c.coaches || []).map(function (s) { return coaches[s] ? coaches[s].name : s; }).join(" & ");
+      for (var i = 0; i < DAYS_AHEAD; i++) {
+        var d = new Date(today.date.getTime() + i * 864e5);
+        if (d.getUTCDay() !== DOW[c.day]) continue;
+        if (i === 0 && start - today.minutes < MIN_LEAD_MIN) continue;
+        out.push({
+          date: isoDate(d), dateLabel: niceDate(d), day: c.day, start: c.start, end: c.end,
+          title: title, rawTitle: c.title, location: loc, coach: coach,
+          sort: d.getTime() + start * 6e4,
+        });
+      }
+    });
+    return out.sort(function (a, b) { return a.sort - b.sort; });
+  }
+
+  function renderFilter() {
+    var present = {};
+    sessions.forEach(function (s) { present[s.location] = true; });
+    var keys = Object.keys(LOCS).filter(function (k) { return present[k]; });
+    if (keys.length < 2) { filterEl.innerHTML = ""; return; }
+    var opts = [["all", "All locations"]].concat(keys.map(function (k) { return [k, LOCS[k].label]; }));
+    filterEl.innerHTML = opts.map(function (o) {
+      var on = o[0] === filter;
+      return '<button type="button" role="tab" aria-selected="' + on + '" data-f="' + o[0] + '" class="px-5 py-2 border font-display font-bold uppercase tracking-[0.08em] text-xs transition-colors ' +
+        (on ? "border-terracotta bg-terracotta text-cream" : "border-warm-light text-warm-gray hover:text-warm-dark") + '">' + esc(o[1]) + "</button>";
+    }).join("");
+  }
+
+  function renderList() {
+    var shown = sessions.filter(function (s) { return filter === "all" || s.location === filter; });
+    if (!shown.length) {
+      listEl.innerHTML = '<p class="text-warm-gray">No beginner classes in the next two weeks. Please <a href="/contact/" class="text-accent">contact us</a> and we\'ll find a time for you.</p>';
+      return;
+    }
+    var html = "", lastDate = null;
+    shown.forEach(function (s) {
+      var idx = sessions.indexOf(s);
+      if (s.date !== lastDate) {
+        html += '<p class="text-warm-gray-light font-display font-bold uppercase tracking-[0.15em] text-xs pt-4 first:pt-0">' + esc(s.dateLabel) + "</p>";
+        lastDate = s.date;
+      }
+      var on = selected === s;
+      html += '<button type="button" data-i="' + idx + '" aria-pressed="' + on + '" class="w-full text-left flex items-center justify-between gap-4 p-4 sm:p-5 border-2 transition-colors ' +
+        (on ? "border-terracotta bg-terracotta/10" : "border-warm-light bg-surface hover:border-warm-gray-light") + '">' +
+        '<span><span class="block font-display font-bold text-warm-dark">' + esc(s.title) + "</span>" +
+        '<span class="block text-warm-gray text-sm mt-1">' + esc(LOCS[s.location].label) + " &middot; " + esc(LOCS[s.location].sub) +
+        (s.coach ? " &middot; Coach " + esc(s.coach) : "") + "</span></span>" +
+        '<span class="text-accent font-display font-semibold tabular-nums whitespace-nowrap">' + esc(s.start) + " – " + esc(s.end) + "</span></button>";
+    });
+    listEl.innerHTML = html;
+  }
+
+  function choose(s) {
+    selected = s;
+    renderList();
+    chosenEl.innerHTML =
+      '<div><p class="font-display font-bold text-warm-dark">' + esc(s.title) + "</p>" +
+      '<p class="text-warm-gray text-sm mt-1">' + esc(s.dateLabel) + " &middot; " + esc(s.start) + "–" + esc(s.end) +
+      " &middot; " + esc(LOCS[s.location].label) + (s.coach ? " &middot; Coach " + esc(s.coach) : "") + "</p></div>" +
+      '<button type="button" id="change" class="text-accent hover:text-terracotta-light text-sm whitespace-nowrap">Change</button>';
+    form.classList.remove("hidden");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { form.elements.name.focus({ preventScroll: true }); }, 400);
+  }
+
+  filterEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-f]");
+    if (!b) return;
+    filter = b.dataset.f;
+    renderFilter();
+    renderList();
+  });
+
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-i]");
+    if (b) choose(sessions[+b.dataset.i]);
+  });
+
+  chosenEl.addEventListener("click", function (e) {
+    if (e.target.id === "change") classStep.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function showError(msg) {
+    errEl.textContent = msg;
+    errEl.classList.toggle("hidden", !msg);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!selected) return showError("Please choose a class first.");
+    var f = form.elements;
+    var name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
+    if (name.length < 2) return showError("Please enter your name.");
+    if ((phone.match(/\d/g) || []).length < 7) return showError("Please enter a valid mobile number.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Please enter a valid email address.");
+    showError("");
+
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = "Booking…";
+    fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        date: selected.date, day: selected.day, start: selected.start, end: selected.end,
+        title: selected.rawTitle, name: name, phone: phone, email: email, website: f.website.value,
+      }),
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error(res.j.error || "Something went wrong.");
+        classStep.classList.add("hidden");
+        form.classList.add("hidden");
+        document.getElementById("done-text").innerHTML =
+          esc(name.split(" ")[0]) + ", you're registered for <strong class=\"text-warm-dark\">" + esc(selected.title) +
+          "</strong> on " + esc(selected.dateLabel) + ", " + esc(selected.start) + "–" + esc(selected.end) +
+          " at KMA " + esc(LOCS[selected.location].label) + ".";
+        var dl = document.getElementById("done-loc");
+        dl.href = LOCS[selected.location].href;
+        doneEl.classList.remove("hidden");
+        doneEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        doneEl.focus({ preventScroll: true });
+      })
+      .catch(function (err) {
+        showError(err.message + " Please try again, or text us at 0917 824 2420.");
+        btn.disabled = false;
+        btn.textContent = "Book my class";
+      });
+  });
+
+  fetch("/data/schedule.json")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      sessions = buildSessions(data);
+      var want = location.hash.slice(1);
+      if (LOCS[want]) filter = want;
+      renderFilter();
+      renderList();
+    })
+    .catch(function () {
+      listEl.innerHTML = '<p class="text-warm-gray">Could not load the schedule. Please <a href="/contact/" class="text-accent">contact us</a> to book a class.</p>';
+    });
+})();
