@@ -5,8 +5,11 @@ The schedule page used to be hand-coded HTML with every class positioned by
 exact pixel math — impossible for a non-technical person to edit safely. This
 script makes the schedule *data-driven* (the same pattern as build_roster.py):
 edit data/schedule.json, run this, and the desktop grid, legend, and mobile
-day-list are regenerated — once per discipline tab (Grappling / Striking, see
-GROUPS) — between the SCHEDULE:PANELS markers in schedule/index.html.
+day-list are regenerated — once per location (Makati / Wack Wack, see LOCATIONS)
+and discipline tab (Grappling / Striking, see GROUPS) — between the
+SCHEDULE:PANELS markers in schedule/index.html. It also rebuilds the class list
+on each location page (LOCATION_PAGES, SCHEDULE:LIST markers) and the homepage
+week table (HOME:SCHEDULE markers, Makati only).
 
     python3 scripts/build_schedule.py
 
@@ -46,6 +49,37 @@ def group_of(type_key: str) -> str:
         if type_key in g["types"]:
             return g["key"]
     return GROUPS[0]["key"]
+
+
+# Locations. The sheet has no Location column: a class belongs to Wack Wack when
+# its title ends in "- Wack Wack" (that suffix is stripped for display). Everything
+# else is Makati. The first location is the default on /schedule/.
+LOCATIONS = [
+    {"key": "makati", "match": None},
+    {"key": "wackwack", "match": "wack wack"},
+]
+LOC_SUFFIX = re.compile(r"\s*[-–—]?\s*wack\s*wack\s*$", re.I)
+
+
+def location_of(c: dict) -> str:
+    if c.get("location"):
+        return c["location"]
+    title = c["title"].lower()
+    for loc in LOCATIONS:
+        if loc["match"] and loc["match"] in title:
+            return loc["key"]
+    return LOCATIONS[0]["key"]
+
+
+def prepare(classes: list[dict]) -> list[dict]:
+    """Tag each class with its location and clean its title for display."""
+    out = []
+    for c in classes:
+        c = dict(c)
+        c["location"] = location_of(c)
+        c["title"] = " ".join(LOC_SUFFIX.sub("", c["title"]).split())
+        out.append(c)
+    return out
 
 # Abbreviations used only in narrow (side-by-side) desktop blocks where the full
 # title won't fit. Full title is still shown everywhere there's room, and on mobile.
@@ -267,13 +301,14 @@ def build_mobile(data, classes) -> str:
 # ---------------------------------------------------------------------------
 # One panel per discipline group (toggled by the tabs on the page)
 # ---------------------------------------------------------------------------
-def build_panel(data, key, classes, first) -> str:
+def build_panel(data, loc, group, classes, first) -> str:
     day_headers = "".join(
         f'<div class="p-3 text-center font-display font-bold text-warm-dark">{d}</div>' for d in DAYS
     )
     hidden = "" if first else " hidden"
     return (
-        f'<div data-panel="{key}" role="tabpanel" class="{hidden.strip()}">'
+        f'<div data-panel="{loc}-{group}" data-loc="{loc}" data-group="{group}" '
+        f'role="tabpanel" class="{hidden.strip()}">'
         '<div class="hidden lg:block">'
         f'<div class="grid grid-cols-8 border-b-2 border-warm-light"><div class="p-3"></div>{day_headers}</div>'
         f'{build_grid(data, classes)}</div>'
@@ -285,12 +320,38 @@ def build_panel(data, key, classes, first) -> str:
     )
 
 
-def replace_region(html: str, name: str, body: str) -> str:
+def replace_region(html: str, name: str, body: str, page: Path = PAGE) -> str:
     start, end = f"<!-- SCHEDULE:{name}:START -->", f"<!-- SCHEDULE:{name}:END -->"
     if start not in html or end not in html:
-        raise SystemExit(f"Marker {name} not found in {PAGE}")
+        raise SystemExit(f"Marker {name} not found in {page}")
     pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
     return pat.sub(lambda _: f"{start}\n{body}\n    {end}", html)
+
+
+# ---------------------------------------------------------------------------
+# Location page list (e.g. /locations/wack-wack/): one row per class, by day
+# ---------------------------------------------------------------------------
+LOCATION_PAGES = {"wackwack": ROOT / "locations" / "wack-wack" / "index.html"}
+
+
+def build_location_list(data, classes) -> str:
+    meta = data["meta"]
+    rows = []
+    for day in DAYS:
+        for c in sorted((c for c in classes if c["day"] == day), key=lambda c: mins(c["start"])):
+            who = " &amp; ".join(esc(meta["coaches"][s]["name"]) for s in c.get("coaches", []))
+            sub = esc(c["title"]) + (f" &middot; {who}" if who else "")
+            rows.append(
+                '<div class="flex items-center justify-between gap-4 p-5">'
+                f'<div><p class="font-display font-bold text-warm-dark">{DAY_FULL[day]}</p>'
+                f'<p class="text-warm-gray text-sm">{sub}</p></div>'
+                '<span class="text-accent font-display font-semibold tabular-nums whitespace-nowrap">'
+                f'{c["start"]} – {c["end"]}</span></div>'
+            )
+    if not rows:
+        rows.append('<div class="p-5 text-center text-warm-gray">Schedule coming soon.</div>')
+    return ('<div class="bg-surface rounded-lg border border-warm-light divide-y divide-warm-light fade-up">'
+            f'{"".join(rows)}</div>')
 
 
 # ---------------------------------------------------------------------------
@@ -332,7 +393,7 @@ def home_cell(classes, meta) -> str:
 
 def build_home(data) -> str:
     meta = data["meta"]
-    makati = [c for c in data["classes"] if "wack wack" not in c["title"].lower()]
+    makati = [c for c in data["classes"] if c["location"] == LOCATIONS[0]["key"]]
     panels = []
     for i, g in enumerate(GROUPS):
         group = [c for c in makati if group_of(c["type"]) == g["key"]]
@@ -362,13 +423,24 @@ def build_home(data) -> str:
 
 def main() -> None:
     data = json.loads(DATA.read_text())
+    data["classes"] = prepare(data["classes"])
     html = PAGE.read_text()
+    # One panel per (location, discipline group) that has classes; the page
+    # script shows one at a time and hides discipline tabs a location lacks.
     panels = []
-    for i, g in enumerate(GROUPS):
-        classes = [c for c in data["classes"] if group_of(c["type"]) == g["key"]]
-        panels.append(build_panel(data, g["key"], classes, i == 0))
+    for loc in LOCATIONS:
+        for g in GROUPS:
+            classes = [c for c in data["classes"]
+                       if c["location"] == loc["key"] and group_of(c["type"]) == g["key"]]
+            if classes:
+                panels.append(build_panel(data, loc["key"], g["key"], classes, not panels))
     html = replace_region(html, "PANELS", "\n".join(panels))
     PAGE.write_text(html)
+
+    for loc, page in LOCATION_PAGES.items():
+        classes = [c for c in data["classes"] if c["location"] == loc]
+        ph = replace_region(page.read_text(), "LIST", build_location_list(data, classes), page)
+        page.write_text(ph)
 
     home = HOME.read_text()
     start, end = "<!-- HOME:SCHEDULE:START -->", "<!-- HOME:SCHEDULE:END -->"
@@ -378,7 +450,7 @@ def main() -> None:
                   lambda _: f"{start}\n{build_home(data)}\n    {end}", home, flags=re.S)
     HOME.write_text(home)
     counts = ", ".join(
-        f'{g["key"]}: {sum(group_of(c["type"]) == g["key"] for c in data["classes"])}' for g in GROUPS
+        f'{loc["key"]}: {sum(c["location"] == loc["key"] for c in data["classes"])}' for loc in LOCATIONS
     )
     print(f"Rebuilt {PAGE.relative_to(ROOT)} from {DATA.relative_to(ROOT)} "
           f"({len(data['classes'])} classes — {counts})")

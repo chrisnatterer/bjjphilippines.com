@@ -158,7 +158,7 @@ If you want a change to go live **immediately** instead of waiting for the night
    Each script reads its sheet and rewrites the data file. `sync_schedule.py` and `sync_rates.py` also regenerate their page's HTML from the JSON (via `build_schedule.py` / `build_rates.py`).
 2. **Commit and push the regenerated files:**
    ```
-   git add data/ schedule/ rates/
+   git add data/ schedule/ rates/ locations/ index.html
    git commit -m "Sync sheets to site"
    git push
    ```
@@ -171,6 +171,8 @@ Notes:
 ### Editing the class schedule
 
 Coaches edit the **KMA Class Schedule** sheet directly — one row per class (Day, Start, End, Class, Type, Coach 1, Coach 2, Note); the sheet's *How to edit* tab explains each column. The old timetable was hand-coded with pixel positions; it is now fully data-driven, so nobody needs to touch HTML to change a class.
+
+**Wack Wack classes:** end the class title with `- Wack Wack` (e.g. `BJJ No Gi - Wack Wack`). Those classes then appear under the *Wack Wack* location on `/schedule/` and on the `/locations/wack-wack/` page instead of the Makati timetable; the suffix itself is hidden on the site.
 
 ### The black / brown / purple belt pages
 
