@@ -25,6 +25,11 @@
         "short": "Prof",
         "img": "/images/prof-brendo-pudan.webp"
       },
+      "bernie-jb": {
+        "name": "Bernie/ JB",
+        "short": "Bernie/",
+        "img": "/images/bernie-jb.webp"
+      },
       "estie-liwanen": {
         "name": "Estie",
         "short": "Estie",
@@ -40,15 +45,15 @@
         "short": "Ziggy",
         "img": "/images/ziggy-roces.webp"
       },
-      "brendo-pudan": {
-        "name": "Brendo Pudan",
-        "short": "Brendo",
-        "img": "/images/brendo-pudan.webp"
+      "coach-mike": {
+        "name": "Coach Mike",
+        "short": "Coach",
+        "img": "/images/coach-mike.webp"
       },
-      "bernie-jb": {
-        "name": "Bernie / JB",
-        "short": "Bernie",
-        "img": "/images/bernie-jb.webp"
+      "leo-bernie": {
+        "name": "Leo / Bernie",
+        "short": "Leo",
+        "img": "/images/leo-bernie.webp"
       },
       "prof-estie": {
         "name": "Prof Estie",
@@ -64,11 +69,6 @@
         "name": "Berine / JB",
         "short": "Berine",
         "img": "/images/berine-jb.webp"
-      },
-      "leo-bernie": {
-        "name": "Leo / Bernie",
-        "short": "Leo",
-        "img": "/images/leo-bernie.webp"
       },
       "sensie-estie": {
         "name": "Sensie Estie",
@@ -100,10 +100,10 @@
         "short": "Ultra",
         "img": "/images/ultra-darren.webp"
       },
-      "kendrick": {
-        "name": "Kendrick",
-        "short": "Kendrick",
-        "img": "/images/kendrick.webp"
+      "prof-kendrick": {
+        "name": "Prof Kendrick",
+        "short": "Prof",
+        "img": "/images/prof-kendrick.webp"
       }
     },
     "types": {
@@ -182,7 +182,7 @@
       "day": "Mon",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ Gi all levels - Wack Wack",
+      "title": "BJJ - Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -196,7 +196,9 @@
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
-      "coaches": []
+      "coaches": [
+        "bernie-jb"
+      ]
     },
     {
       "day": "Tue",
@@ -235,7 +237,7 @@
       "day": "Tue",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ No Gi - Wack Wack",
+      "title": "BJJ - No Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -257,12 +259,11 @@
       "day": "Wed",
       "start": "12:45",
       "end": "14:00",
-      "title": "BJJ Gi & No Gi",
+      "title": "BJJ - Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "ziggy-roces",
-        "brendo-pudan"
+        "ziggy-roces"
       ]
     },
     {
@@ -273,14 +274,14 @@
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "ken-menia"
+        "coach-mike"
       ]
     },
     {
       "day": "Wed",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ Gi Beginners - Wack Wack",
+      "title": "BJJ - Gi Beginners",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -294,7 +295,9 @@
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
-      "coaches": []
+      "coaches": [
+        "leo-bernie"
+      ]
     },
     {
       "day": "Thu",
@@ -333,7 +336,7 @@
       "day": "Thu",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ Gi all levels - Wack Wack",
+      "title": "BJJ - Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -347,7 +350,9 @@
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
-      "coaches": []
+      "coaches": [
+        "berine-jb"
+      ]
     },
     {
       "day": "Fri",
@@ -368,14 +373,14 @@
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "berine-jb"
+        "coach-mike"
       ]
     },
     {
       "day": "Fri",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ Gi Beginners - Wack Wack",
+      "title": "BJJ-  Gi Beginners",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -408,11 +413,11 @@
       "day": "Sat",
       "start": "09:00",
       "end": "11:00",
-      "title": "BJJ Gi Beginners - Wack Wack",
+      "title": "BJJ - Gi all levels",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "kendrick"
+        "prof-kendrick"
       ]
     },
     {
@@ -452,11 +457,11 @@
       "day": "Sun",
       "start": "09:00",
       "end": "11:00",
-      "title": "BJJ No Gi - Wack Wack",
+      "title": "BJJ No Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "kendrick"
+        "prof-kendrick"
       ]
     },
     {
@@ -474,8 +479,8 @@
       "day": "Sun",
       "start": "12:30",
       "end": "14:00",
-      "title": "Karate",
-      "type": "karate",
+      "title": "Karate / Jiu Jitsu Fighting",
+      "type": "bjj",
       "note": "Group class",
       "coaches": [
         "sensie-rick"
