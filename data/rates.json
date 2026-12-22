@@ -92,13 +92,6 @@
       "popular": false
     },
     {
-      "section": "Self-Defence",
-      "plan": "5-Session Package",
-      "description": "Five self-defence training sessions. Mon, Wed and Fri from 3pm by appointment.",
-      "price": "4500",
-      "popular": true
-    },
-    {
       "section": "MMA",
       "plan": "Private Lessons MMA",
       "description": "Miixed Martial Arts - MMA",
@@ -143,7 +136,7 @@
     {
       "section": "Flexi Pass",
       "plan": "Introductory Flexi Pass",
-      "description": "Buy 4 sessions, get 5. Try different martial arts programmes. No membership required.",
+      "description": "Buy 4 sessions, get 5 across BJJ, Muay Thai and Boxing. No membership required.",
       "price": "2000",
       "popular": false
     },
