@@ -40,7 +40,8 @@ HOUR_PX = 60  # one hour = 60px in the desktop grid
 # them to the sheet's Type dropdown.
 GROUPS = [
     {"key": "grappling", "types": {"bjj", "judo"}},
-    {"key": "striking", "types": {"striking", "karate", "selfdefence"}},
+    {"key": "striking", "types": {"striking", "karate", "selfdefence", "taekwondo"}},
+    {"key": "wellness", "types": {"yoga"}},
 ]
 
 
@@ -425,6 +426,12 @@ def main() -> None:
     data = json.loads(DATA.read_text())
     data["classes"] = prepare(data["classes"])
     html = PAGE.read_text()
+    # Add the Wellness tab once; the existing switcher derives groups from panels.
+    if 'data-tab="wellness"' not in html:
+        html = html.replace('data-tab="striking" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Striking</button>', 'data-tab="striking" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Striking</button><button type="button" role="tab" data-tab="wellness" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Wellness</button>')
+        if 'data-tab="wellness"' not in html:
+            raise SystemExit("Wellness tab insertion failed")
+    html = html.replace('inline-flex bg-ink-2/40 rounded-full p-1', 'inline-flex flex-wrap justify-center bg-ink-2/40 rounded-full p-1')
     # One panel per (location, discipline group) that has classes; the page
     # script shows one at a time and hides discipline tabs a location lacks.
     panels = []
@@ -443,6 +450,12 @@ def main() -> None:
         page.write_text(ph)
 
     home = HOME.read_text()
+    if 'data-home-tab="wellness"' not in home:
+        home = home.replace('data-home-tab="striking" aria-selected="false">Striking</button>', 'data-home-tab="striking" aria-selected="false">Striking</button><button type="button" role="tab" data-home-tab="wellness" aria-selected="false">Wellness</button>')
+        if 'data-home-tab="wellness"' not in home:
+            raise SystemExit("Homepage wellness tab insertion failed")
+    if '/* wellness-tab-wrap */' not in home:
+        home = home.replace("</style>", "/* wellness-tab-wrap */ .tabs{flex-wrap:wrap}</style>", 1)
     start, end = "<!-- HOME:SCHEDULE:START -->", "<!-- HOME:SCHEDULE:END -->"
     if start not in home or end not in home:
         raise SystemExit(f"Marker HOME:SCHEDULE not found in {HOME}")
