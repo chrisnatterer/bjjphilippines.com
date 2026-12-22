@@ -162,7 +162,7 @@
     {
       "day": "Mon",
       "start": "07:00",
-      "end": "20:30",
+      "end": "12:00",
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
@@ -181,13 +181,24 @@
     },
     {
       "day": "Mon",
-      "start": "12:45",
-      "end": "14:00",
+      "start": "13:00",
+      "end": "14:30",
       "title": "BJJ Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
         "prof-ziggy-roces"
+      ]
+    },
+    {
+      "day": "Mon",
+      "start": "13:00",
+      "end": "20:30",
+      "title": "Muay Thai / Boxing",
+      "type": "striking",
+      "note": "1-on-1",
+      "coaches": [
+        "leo-jb"
       ]
     },
     {
@@ -288,7 +299,7 @@
     {
       "day": "Wed",
       "start": "07:00",
-      "end": "20:30",
+      "end": "12:00",
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
@@ -307,13 +318,24 @@
     },
     {
       "day": "Wed",
-      "start": "12:45",
-      "end": "14:00",
+      "start": "13:00",
+      "end": "14:30",
       "title": "BJJ - Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
         "ziggy-roces"
+      ]
+    },
+    {
+      "day": "Wed",
+      "start": "13:00",
+      "end": "20:30",
+      "title": "Muay Thai / Boxing",
+      "type": "striking",
+      "note": "1-on-1",
+      "coaches": [
+        "bernie-jb"
       ]
     },
     {
@@ -414,7 +436,7 @@
     {
       "day": "Fri",
       "start": "07:00",
-      "end": "20:30",
+      "end": "12:00",
       "title": "Muay Thai / Boxing",
       "type": "striking",
       "note": "1-on-1",
@@ -433,13 +455,24 @@
     },
     {
       "day": "Fri",
-      "start": "12:45",
-      "end": "14:00",
+      "start": "13:00",
+      "end": "14:30",
       "title": "BJJ - Gi",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
         "prof-ziggy-roces"
+      ]
+    },
+    {
+      "day": "Fri",
+      "start": "13:00",
+      "end": "20:30",
+      "title": "Muay Thai / Boxing",
+      "type": "striking",
+      "note": "1-on-1",
+      "coaches": [
+        "berine-jb"
       ]
     },
     {
