@@ -33,6 +33,11 @@ DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 # Human label (lower-cased) -> internal type key used by build_schedule.py
 TYPE_MAP = {
     "bjj": "bjj",
+    "bjj - gi": "bjj",
+    "bjj - no gi": "bjj",
+    "jiu jitsu fighting": "karate",
+    "taekwondo": "taekwondo",
+    "yoga & mobility": "yoga",
     "muay thai / boxing": "striking",
     "muay thai": "striking",
     "boxing": "striking",
@@ -54,6 +59,8 @@ TYPES = {
     "striking":    {"legend": "Muay Thai / Boxing", "bg": "bg-gold/10",         "border": "border-gold/20",         "hover": "hover:border-gold/40",         "accent": "text-gold"},
     "judo":        {"legend": "Judo",               "bg": "bg-warm-dark/5",     "border": "border-warm-dark/10",    "hover": "hover:border-warm-dark/20",    "accent": "text-warm-dark"},
     "karate":      {"legend": "Karate",             "bg": "bg-emerald-500/10",  "border": "border-emerald-500/20",  "hover": "hover:border-emerald-500/40",  "accent": "text-emerald-400"},
+    "taekwondo":  {"legend": "Taekwondo",           "bg": "bg-violet-500/10",  "border": "border-violet-500/20",  "hover": "hover:border-violet-500/40",  "accent": "text-violet-400"},
+    "yoga":       {"legend": "Yoga & Mobility",     "bg": "bg-teal-500/10",    "border": "border-teal-500/20",    "hover": "hover:border-teal-500/40",    "accent": "text-teal-400"},
     "selfdefence": {"legend": "Self Defence",       "bg": "bg-sky-500/10",      "border": "border-sky-500/20",      "hover": "hover:border-sky-500/40",      "accent": "text-sky-400"},
 }
 
