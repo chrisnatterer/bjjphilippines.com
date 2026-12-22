@@ -252,7 +252,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 #mobile-menu .btn{margin-top:12px}
 .hero-bg img{filter:blur(2.7px);transform:scale(1.012)}
 .hero-bg:has(img[src$="openmat-christmas-2025.JPG"]){overflow:hidden}
-.hero-bg img[src$="openmat-christmas-2025.JPG"]{filter:blur(1px)}
+.hero-bg img[src$="openmat-christmas-2025.JPG"]{filter:none;transform:none}
 .strip img,.closer img{filter:blur(3px)}
 .card .ph img,.card:hover .ph img{filter:blur(1px)}
 #gyms,#programs,#schedule{scroll-margin-top:88px}
@@ -280,7 +280,17 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 .flexi-offer{margin:0 0 24px;padding:24px;background:var(--bg2);border:1px solid var(--accent);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .flexi-offer p{color:var(--muted);margin-top:9px}
 @media(max-width:760px){.training-grid{grid-template-columns:1fr}.training-feature:first-child{grid-row:auto}.training-feature{padding:24px}.training-list{grid-template-columns:1fr}}
-/* wellness-tab-wrap */ .tabs{flex-wrap:wrap}</style>
+/* wellness-tab-wrap */ .tabs{flex-wrap:wrap}
+/* Larger menu text, with the existing mobile breakpoint retained. */
+@media(min-width:1211px){nav .links a{font-size:17px;font-weight:700;letter-spacing:.035em;white-space:nowrap}nav .links{gap:clamp(10px,1.1vw,18px)}}
+@media(min-width:1211px) and (max-width:1350px){nav .links a{font-size:16px}nav .links{gap:11px}}
+
+/* Enlarge the existing logo, preserving the original artwork and aspect ratio. */
+nav .logo{width:min(262px,68vw);flex-shrink:0}
+@media(min-width:1251px){nav .wrap{height:96px}.hero-bg{top:96px}}
+@media(max-width:1250px){nav .logo{width:min(240px,68vw)}}
+@media(max-width:960px){nav .logo{width:min(222px,68vw)}}
+</style>
 </head>
 <body>
 
@@ -454,6 +464,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
   <div class="head-row"><h2>Affiliated Gyms</h2><a class="label" href="/affiliates/">Full directory &amp; contact details →</a></div>
   <details open><summary>Metro Manila</summary><ul>
     <li><a class="gym-link" href="/contact/" target="_blank" rel="noopener noreferrer"><span>KMA Fitness &amp; Martial Arts</span><small>Contact →</small></a></li>
+    <li><a class="gym-link" href="https://www.facebook.com/share/1aJXt68B9m/" target="_blank" rel="noopener noreferrer"><span>Team Fabricio Las Piñas / Section 3 BJJ</span><small>Facebook ↗</small></a></li>
     <li><a class="gym-link" href="https://www.google.com/maps/search/?api=1&amp;query=Activate+Sports+Arena+Mandaluyong+Philippines" target="_blank" rel="noopener noreferrer"><span>Activate Sports Arena</span><small>Search Maps ↗</small></a></li>
     <li><a class="gym-link" href="https://www.google.com/maps/search/?api=1&amp;query=FIST+Gym+Suite+301%2C+Gil-Preciosa+Bldg.+2%2C+No.+75+Timog+Ave%2C+Quezon+City+1103+Philippines" target="_blank" rel="noopener noreferrer"><span>FIST Gym</span><small>Search Maps ↗</small></a></li>
     <li><a class="gym-link" href="https://www.google.com/maps/search/?api=1&amp;query=FitCity+Gym+TSL+Building+59+E.+Rodriguez+Sr.+Avenue%2C+Quezon+City+Philippines" target="_blank" rel="noopener noreferrer"><span>FitCity Gym</span><small>Search Maps ↗</small></a></li>
@@ -513,7 +524,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
           <dt>Call / text</dt><dd>(02) 8551-4449 · 0917 824 2420</dd>
         </dl>
         <div class="loc2">
-          <a href="/contact/" class="btn btn-red">Message us</a>
+          <a href="https://m.me/100065592635537" class="btn btn-red" target="_blank" rel="noopener noreferrer">Messenger</a><a href="https://wa.me/639178242420" target="_blank" rel="noopener noreferrer" class="btn btn-line">WhatsApp</a><a href="/contact/" class="btn btn-line">Contact KMA</a>
           <a href="/locations/wack-wack/" class="btn btn-line">Wack Wack location &rsaquo;</a>
         </div>
       </div>
