@@ -33,6 +33,10 @@ SECTIONS = [
     {"key": "Boxing",       "kicker": "Boxing",              "heading": "Boxing Training",        "link": "/programs/boxing/"},
     {"key": "Taekwondo",    "kicker": "Taekwondo",           "heading": "Kids Taekwondo",         "link": "/programs/taekwondo/"},
     {"key": "Self-Defence", "kicker": "Self-Defence",        "heading": "Self-Defence Training",  "link": "/programs/self-defence/"},
+    {"key": "Yoga & Mobility", "kicker": "Health & Wellness", "heading": "Yoga & Mobility", "link": "/#wellness"},
+    {"key": "MMA", "kicker": "Mixed Martial Arts", "heading": "MMA Private Training", "link": "/contact/"},
+    {"key": "Karate", "kicker": "Karate / Fighting System", "heading": "Karate / Fighting System", "link": "/contact/"},
+    {"key": "Flexi Pass", "kicker": "Introductory Offer", "heading": "Introductory Flexi Pass", "link": "/start/"},
 ]
 
 GRID_BY_COUNT = {
