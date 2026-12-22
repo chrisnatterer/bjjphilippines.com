@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KMA Fitness Academy | Martial Arts in Makati &amp; Mandaluyong</title>
-<meta name="description" content="Brazilian Jiu Jitsu, Muay Thai, Judo &amp; More in Makati, Philippines">
+<title>KMA Fitness Academy | Martial Arts, Fitness &amp; Wellness in Makati &amp; Mandaluyong</title>
+<meta name="description" content="Martial arts, fitness and wellness for kids, teens and adults in Makati and Mandaluyong. Experienced instructors, Yoga, Mobility and private training.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KMA Fitness &amp; Martial Arts">
-<meta property="og:description" content="Brazilian Jiu Jitsu, Muay Thai, Judo &amp; More in Makati, Philippines">
+<meta property="og:description" content="Martial arts, fitness and wellness for kids, teens and adults in Makati and Mandaluyong. Experienced instructors, Yoga, Mobility and private training.">
 <meta property="og:url" content="https://bjjphilippines.com/">
 <meta property="og:site_name" content="KMA Fitness &amp; Martial Arts">
 <meta property="og:image" content="https://bjjphilippines.com/images/openmat-christmas-2025.JPG">
@@ -266,6 +266,20 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 @media(max-width:1250px){nav .logo{width:min(202px,60vw)}}
 @media(max-width:600px){.hero .label{font-size:10px}.hero .ctas{gap:8px}.hero .btn{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation:none}}
+
+.training-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.training-feature{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:32px;min-width:0}
+.training-feature:first-child{grid-row:span 3;background:var(--bg2);border-top:4px solid var(--accent)}
+.training-feature h3{font-size:clamp(22px,2.35vw,34px);line-height:1.05}
+.training-feature p{margin-top:14px;color:var(--muted)}
+.training-feature .training-subtitle{color:var(--text);font-weight:600}
+.training-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.training-list li{padding:9px 0;border-bottom:1px solid var(--line);font-weight:600}
+.training-link{display:inline-block;margin-top:16px;color:var(--accent-hi);text-decoration:underline}
+.training-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.flexi-offer{margin:0 0 24px;padding:24px;background:var(--bg2);border:1px solid var(--accent);border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.flexi-offer p{color:var(--muted);margin-top:9px}
+@media(max-width:760px){.training-grid{grid-template-columns:1fr}.training-feature:first-child{grid-row:auto}.training-feature{padding:24px}.training-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -296,9 +310,9 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <header class="hero">
   <div class="hero-bg"><img src="/images/openmat-christmas-2025.JPG" alt="Team KMA"></div>
   <div class="wrap">
-    <p class="label kicker">Team Fabricio BJJ &nbsp;·&nbsp; Salcedo Village, Makati</p>
+    <p class="label kicker">Fitness &nbsp;·&nbsp; Wellness &nbsp;·&nbsp; Martial Arts</p>
     <h1>YOUR TRAINING.<br><span class="red">YOUR GOALS.</span><br>OUR SUPPORT.</h1>
-    <p class="lead">From your first class to your next belt, train at your own pace with coaches and teammates who know your name.</p>
+    <p class="lead">Develop your skills, improve your fitness and well-being, and build confidence with experienced instructors in a welcoming and supportive environment.</p>
     <div class="ctas">
       <a href="/start/" class="btn btn-red">Start training</a>
       <a href="#schedule" class="btn btn-line">View schedule &nbsp;&rsaquo;&rsaquo;&rsaquo;</a>
@@ -310,8 +324,8 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
     <!-- duplicated once for a seamless loop -->
-    <span>Gi</span><span class="dot">•</span><span>No-Gi</span><span class="dot">•</span><span>Muay Thai</span><span class="dot">•</span><span>Judo</span><span class="dot">•</span><span>Boxing</span><span class="dot">•</span><span>Kids</span><span class="dot">•</span><span>Open Mat</span><span class="dot">•</span><span>Beginners welcome</span><span class="dot">•</span><span>Makati</span><span class="dot">•</span><span>Wack Wack</span><span class="dot">•</span>
-    <span>Gi</span><span class="dot">•</span><span>No-Gi</span><span class="dot">•</span><span>Muay Thai</span><span class="dot">•</span><span>Judo</span><span class="dot">•</span><span>Boxing</span><span class="dot">•</span><span>Kids</span><span class="dot">•</span><span>Open Mat</span><span class="dot">•</span><span>Beginners welcome</span><span class="dot">•</span><span>Makati</span><span class="dot">•</span><span>Wack Wack</span><span class="dot">•</span>
+    <span>Gi</span><span class="dot">•</span><span>No-Gi</span><span class="dot">•</span><span>Muay Thai</span><span class="dot">•</span><span>Judo</span><span class="dot">•</span><span>Boxing</span><span class="dot">•</span><span>Kids &amp; Teens</span><span class="dot">•</span><span>Taekwondo</span><span class="dot">•</span><span>Yoga &amp; Mobility</span><span class="dot">•</span><span>Open Mat</span><span class="dot">•</span><span>Beginners welcome</span><span class="dot">•</span><span>Makati</span><span class="dot">•</span><span>Wack Wack</span><span class="dot">•</span>
+    <span>Gi</span><span class="dot">•</span><span>No-Gi</span><span class="dot">•</span><span>Muay Thai</span><span class="dot">•</span><span>Judo</span><span class="dot">•</span><span>Boxing</span><span class="dot">•</span><span>Kids &amp; Teens</span><span class="dot">•</span><span>Taekwondo</span><span class="dot">•</span><span>Yoga &amp; Mobility</span><span class="dot">•</span><span>Open Mat</span><span class="dot">•</span><span>Beginners welcome</span><span class="dot">•</span><span>Makati</span><span class="dot">•</span><span>Wack Wack</span><span class="dot">•</span>
   </div>
 </div>
 
@@ -319,30 +333,50 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <section id="beginners">
   <div class="wrap split">
     <div>
-      <h2>First time<br>on the mat?<br><span class="red">Good.</span></h2>
-      <p>Most of our black belts started out not knowing what a guard was. Beginner classes run twice a week, and every coach will make sure you're paired with someone who looks after you.</p>
+      <h2>All ages.<br>All levels.<br><span class="red">Welcome.</span></h2>
+      <p>All our programmes welcome beginners, regardless of age, fitness level or experience. Our coaches provide guidance and support to help you develop your skills, build confidence and progress at your own pace.</p>
       <a href="/start/" class="btn btn-red">Book a first class</a>
     </div>
     <ol class="steps">
       <li><span class="num">01</span>You don't need any experience.</li>
       <li><span class="num">02</span>You don't need to get fit first.</li>
-      <li><span class="num">03</span>Beginners: Mon &amp; Wed, 19:00.</li>
+      <li><span class="num">03</span>Experienced trainers guide you at your own pace.</li>
       <li class="hl"><span class="num">04</span>Bring water. Show up 10 minutes early.</li>
     </ol>
   </div>
 </section>
 
+<!-- TRAINING OPTIONS -->
+<section id="training-options" class="rule" aria-labelledby="training-heading">
+  <div class="wrap">
+    <div class="head-row"><h2 id="training-heading">Training<br><span class="red">for everyone.</span></h2></div>
+    <div class="training-grid">
+      <article id="kids-teens" class="training-feature">
+        <h3>Kids &amp; Teens Martial Arts</h3>
+        <p class="training-subtitle">Experienced Coaches. Positive Development.</p>
+        <p>Our experienced instructors help children and teenagers develop confidence, discipline, coordination, respect, physical fitness and practical self-defence skills in a safe, structured and supportive environment.</p>
+        <p>From complete beginners to young competitive athletes, our coaches help every child develop their skills at their own pace.</p>
+        <ul class="training-list"><li>Brazilian Jiu-Jitsu</li><li>Judo</li><li>Taekwondo</li><li>Karate / Fighting System</li><li>Muay Thai / Boxing</li><li>MMA (Mixed Martial Arts)</li><li>Self-Defence</li></ul>
+        <p>Group classes and private lessons are available, depending on the programme.</p>
+      </article>
+      <article class="training-feature"><h3>Adult Martial Arts &amp; Fitness</h3><p class="training-subtitle">Your Training. Your Goals. Our Support.</p><p>Whether you want to improve your fitness, manage stress, learn self-defence, develop new skills or prepare for competition, our experienced coaches will support you throughout your training. All fitness and experience levels are welcome.</p></article>
+      <article id="wellness" class="training-feature"><h3>Health, Wellness &amp; Mobility</h3><p class="training-subtitle">Move Better. Feel Better. Live Better.</p><p>Our Yoga, Mobility and martial arts programmes support physical and mental well-being, helping develop strength, flexibility, balance, coordination and overall fitness. Regular training can help manage stress and support an active lifestyle.</p><a class="training-link" href="/contact/">Enquire about Yoga &amp; Mobility &rsaquo;</a></article>
+      <article class="training-feature"><h3>Corporate &amp; Private Training</h3><p class="training-subtitle">Professional Instruction. Personalised Training.</p><p>Private lessons for individuals, small groups and corporate organisations, tailored to your fitness, wellness, self-defence and team-building goals. Corporate training can be conducted without sparring.</p></article>
+    </div>
+    <div class="training-actions"><a href="/schedule/" class="btn btn-line">View Class Schedules</a><a href="/contact/" class="btn btn-red">Book a Private Lesson</a></div>
+  </div>
+</section>
 <!-- PROGRAMS -->
 <section id="programs" style="padding-top:0">
   <div class="wrap">
-    <div class="head-row"><h2><span class="normalTitle">Pick your<br>discipline</span><span class="pageTitle">FITNESS.<br><span class="red">WELLNESS.</span><br>MARTIAL ARTS.</span></h2><span class="label">Six programs &middot; one membership</span></div>
+    <div class="head-row"><h2><span class="normalTitle">Pick your<br>discipline</span><span class="pageTitle">FITNESS.<br><span class="red">WELLNESS.</span><br>MARTIAL ARTS.</span></h2><span class="label">Martial arts, fitness &amp; wellness</span></div>
     <div class="grid3">
       <a class="card" href="/programs/bjj/"><div class="ph"><img src="/images/showcase_bjj.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">01</span><h3>Brazilian Jiu Jitsu</h3></div><p>Gi and No-Gi, noon and evening, beginners to black belts. Our core since day one.</p></div></a>
       <a class="card" href="/programs/muay-thai/"><div class="ph"><img src="/images/showcase_muaythai.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">02</span><h3>Muay Thai</h3></div><p>Striking, clinch and conditioning. One-on-one sessions daily, 7am to 8:30pm.</p></div></a>
-      <a class="card" href="/programs/judo/"><div class="ph"><img src="/images/showcase_judo.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">03</span><h3>Judo</h3></div><p>Throws and groundwork. Tue &amp; Thu evenings, long Saturday session.</p></div></a>
+      <a class="card" href="/programs/judo/"><div class="ph"><img src="/images/showcase_judo.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">03</span><h3>Judo</h3></div><p>Throws and groundwork. Tuesday and Thursday evenings; Saturday and Sunday afternoons.</p></div></a>
       <a class="card" href="/programs/boxing/"><div class="ph"><img src="/images/showcase_boxing2.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">04</span><h3>Boxing</h3></div><p>Footwork, combinations, pad work. Private coaching available every day.</p></div></a>
       <a class="card" href="/programs/taekwondo/"><div class="ph"><img src="/images/Taekwondo.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">05</span><h3>Taekwondo</h3></div><p>Traditional Korean striking, forms and sparring for adults and kids.</p></div></a>
-      <a class="card" href="/programs/self-defence/"><div class="ph"><img src="/images/selfdefense.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">06</span><h3>Self-Defence</h3></div><p>Practical self-protection drawn from BJJ, Muay Thai and Judo.</p></div></a>
+      <a class="card" href="/programs/self-defence/"><div class="ph"><img src="/images/selfdefense.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">06</span><h3>Self-Defence</h3></div><p>Practical self-protection. Private lessons Monday, Wednesday and Friday from 3pm, by appointment.</p></div></a>
     </div>
   </div>
 </section>
@@ -350,15 +384,15 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <!-- STATEMENT + STATS -->
 <section class="statement">
   <div class="wrap">
-    <h2>Serious mats.<br><span class="red">Friendly room.</span></h2>
+    <h2>Experienced trainers.<br><span class="red">Supportive community.</span></h2>
     <div class="cols">
-      <p>Nobody here is trying to win the warm-up. You'll learn the names of the people you train with, the black belts will answer your questions, and the person who just tapped you will happily show you how they did it.</p>
+      <p>Our experienced coaches help you develop technique, confidence and fitness in a welcoming environment. Train with people who support your progress, whether you're a beginner or an experienced athlete.</p>
       <p class="quote">Part of the Team Fabricio family &mdash; <span class="red">from Makati to the whole Philippines.</span></p>
     </div>
     <div class="stats">
       <div class="stat"><b>20<i>+</i></b><span class="label">Group classes a week</span></div>
       <div class="stat"><b>40<i>+</i></b><span class="label">Black belts in the family</span></div>
-      <div class="stat"><b>6</b><span class="label">Disciplines</span></div>
+      <div class="stat"><b>All</b><span class="label">Ages &amp; experience levels</span></div>
       <div class="stat"><b>2</b><span class="label">Locations</span></div>
     </div>
   </div>
@@ -388,7 +422,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <!-- TEAM -->
 <section id="team" class="statement">
   <div class="wrap">
-    <div class="head-row"><h2>The coaches</h2><span class="label">The people who'll teach you</span></div>
+    <div class="head-row"><h2>The coaches</h2><span class="label">Experienced instructors who guide your progress</span></div>
     <div class="team">
       <a class="coach" href="/coaches/stephen-kamphuis/"><div class="ph"><img src="/images/stephen-kamphuis.webp" alt=""></div><h3>Stephen</h3><span class="label">Head instructor · 5th° black</span></a>
       <a class="coach" href="/coaches/ziggy-roces/"><div class="ph"><img src="/images/ziggy-roces.webp" alt=""></div><h3>Ziggy</h3><span class="label">BJJ black belt · Gi noon</span></a>
@@ -407,6 +441,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
   <div class="wrap">
     <div class="head-row"><h2>Simple<br>pricing.</h2><span class="label" style="max-width:340px;letter-spacing:.08em;text-transform:none;font-family:var(--body);font-weight:400;font-size:16px">One sign-up covers every program at KMA. Pick a pack or go monthly &mdash; <a href="/rates/" style="color:var(--accent-hi)">all rates &rsaquo;</a></span></div>
     <!-- Generated by scripts/build_rates.py from data/rates.json -->
+    <div class="flexi-offer"><div><h3>Introductory Flexi Pass &mdash; ₱2,000</h3><p>Buy 4 sessions, get 5. Try different martial arts programmes. No membership required.</p></div><a href="/start/" class="btn btn-red">Get started</a></div>
     <!-- HOME:RATES:START -->
 <div class="prices"><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>2,000</b><span class="label" style="color:var(--text)">4-Session Pack</span><p>4 classes across BJJ, Judo, Muay Thai or Boxing. Expires 30 days from purchase.</p><a href="/start/" class="btn btn-line">Sign up</a></div><div class="price pop"><span class="flag label">Most popular</span><span class="label">BJJ</span><b><sup>₱</sup>3,600</b><span class="label" style="color:var(--text)">Adults Monthly BJJ</span><p>Unlimited group BJJ classes all month.</p><a href="/start/" class="btn btn-red">Sign up</a></div><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>3,000</b><span class="label" style="color:var(--text)">Kids U14</span><p>8 youth BJJ sessions for under-14s.</p><a href="/start/" class="btn btn-line">Sign up</a></div></div><div class="how"><div><span class="num">01 — Message us</span><p>Text 0917 824 2420 or drop by the front desk.</p></div><div><span class="num">02 — Sign up once</span><p>₱1,950 registration, covers every program.</p></div><div><span class="num">03 — Show up</span><p>Wear sportswear. Arrive 10 minutes early.</p></div><div><span class="num">04 — Roll</span><p>Your coach takes it from there.</p></div></div>
     <!-- HOME:RATES:END -->
@@ -496,8 +531,8 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 <section class="closer">
   <img src="/images/KMA%20Christmas%20Party%202025.JPG" alt="">
   <div class="wrap">
-    <p class="label kicker" style="margin-bottom:22px">Your first class is the hardest one to show up to</p>
-    <h2>So just<br><span class="red">show up.</span></h2>
+    <p class="label kicker" style="margin-bottom:22px">Fitness, wellness and martial arts for everyone</p>
+    <h2>Start your<br><span class="red">training.</span></h2>
     <div class="ctas"><a href="/start/" class="btn btn-red">Start training</a><a href="/schedule/" class="btn btn-line">View schedule</a></div>
   </div>
 </section>
@@ -508,7 +543,7 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
       <div>
         <a href="/" class="logo" aria-label="KMA Fitness Academy home"></a>
         <p>Fitness · Wellness · Martial Arts</p>
-        <p style="max-width:380px">Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. Part of the international Team Fabricio BJJ family.</p>
+        <p style="max-width:380px">Martial arts, fitness and wellness for kids, teens and adults in Makati and Mandaluyong. Part of the international Team Fabricio BJJ family.</p>
         <p style="margin-top:16px"><a href="https://www.facebook.com/100065592635537/" target="_blank" rel="noopener" class="label" style="color:var(--accent-hi)">Facebook &rsaquo;</a></p>
       </div>
       <div>
