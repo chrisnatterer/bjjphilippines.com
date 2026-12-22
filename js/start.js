@@ -34,6 +34,12 @@
 
   var sessions = [];
   var filter = "all";
+  var programme = "all";
+  var programmeEl = document.createElement("label");
+  programmeEl.className = "block mb-6";
+  programmeEl.innerHTML = '<span class="block text-warm-gray text-sm font-semibold mb-2">Programme</span><select id="programme-filter" class="w-full bg-surface border border-warm-light px-4 py-3 text-warm-dark" aria-label="Programme"></select>';
+  filterEl.insertAdjacentElement("afterend", programmeEl);
+  var programmeSelect = programmeEl.querySelector("select");
   var selected = null;
 
   function esc(s) {
@@ -66,10 +72,19 @@
     return d.toLocaleDateString("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
   }
 
-  function isBeginner(c) {
-    var t = c.title || "";
-    return /beginner|fundamental/i.test(t) && !/kids?|junior|youth/i.test(t);
+  function classProgramme(c) {
+    var t = c.title || "", note = c.note || "";
+    // Appointment windows and competition sessions are not bookable first classes.
+    if (/appointment|1-on-1|private/i.test(note) || /competition|open mat/i.test(t)) return "";
+    if (/kids?|junior|youth/i.test(t) && c.type === "bjj") return "Kids BJJ";
+    if (c.type === "bjj" && /beginner|fund[ai]ment/i.test(t)) return "BJJ Beginners";
+    if (c.type === "judo") return "Judo";
+    if (c.type === "karate") return "Karate / Fighting System";
+    if (c.type === "taekwondo") return "Taekwondo";
+    if (c.type === "yoga") return "Yoga & Mobility";
+    return "";
   }
+  function isBeginner(c) { return !!classProgramme(c); }
 
   function buildSessions(data) {
     var coaches = (data.meta && data.meta.coaches) || {};
@@ -87,7 +102,7 @@
         if (i === 0 && start - today.minutes < MIN_LEAD_MIN) continue;
         out.push({
           date: isoDate(d), dateLabel: niceDate(d), day: c.day, start: c.start, end: c.end,
-          title: title, rawTitle: c.title, location: loc, coach: coach,
+          title: title, rawTitle: c.title, location: loc, coach: coach, programme: classProgramme(c),
           sort: d.getTime() + start * 6e4,
         });
       }
@@ -108,10 +123,21 @@
     }).join("");
   }
 
+  function renderProgrammes() {
+    var available = sessions.filter(function(s) { return filter === "all" || s.location === filter; });
+    var keys = [...new Set(available.map(function(s) { return s.programme; }))].sort();
+    if (programme !== "all" && keys.indexOf(programme) < 0) programme = "all";
+    programmeSelect.innerHTML = '<option value="all">All programmes</option>' + keys.map(function(key) { return '<option value="' + esc(key) + '">' + esc(key) + '</option>'; }).join("");
+    programmeSelect.value = programme;
+  }
+  programmeSelect.addEventListener("change", function() {
+    programme = programmeSelect.value; selected = null; form.classList.add("hidden"); renderList();
+  });
   function renderList() {
-    var shown = sessions.filter(function (s) { return filter === "all" || s.location === filter; });
+    renderProgrammes();
+    var shown = sessions.filter(function (s) { return (filter === "all" || s.location === filter) && (programme === "all" || s.programme === programme); });
     if (!shown.length) {
-      listEl.innerHTML = '<p class="text-warm-gray">No beginner classes in the next two weeks. Please <a href="/contact/" class="text-accent">contact us</a> and we\'ll find a time for you.</p>';
+      listEl.innerHTML = '<p class="text-warm-gray">No available introductory classes in the next two weeks. Please <a href="/contact/" class="text-accent">contact us</a> and we\'ll find a time for you.</p>';
       return;
     }
     var html = "", lastDate = null;
