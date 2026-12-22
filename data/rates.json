@@ -16,8 +16,8 @@
     },
     {
       "section": "BJJ",
-      "plan": "Adults Monthly BJJ",
-      "description": "Unlimited group BJJ classes all month.",
+      "plan": "Makati Adults Monthly BJJ",
+      "description": "Unlimited group BJJ classes all month at Makati.",
       "price": "3600",
       "popular": true
     },
@@ -93,9 +93,9 @@
     },
     {
       "section": "Self-Defence",
-      "plan": "Monthly",
-      "description": "Self-defence training monthly",
-      "price": "4000",
+      "plan": "5-Session Package",
+      "description": "Five self-defence training sessions. Mon, Wed and Fri from 3pm by appointment.",
+      "price": "4500",
       "popular": true
     },
     {
@@ -110,6 +110,48 @@
       "plan": "4- Sessions",
       "description": "4 classes Karate",
       "price": "2000",
+      "popular": false
+    },
+    {
+      "section": "BJJ",
+      "plan": "Wack Wack Monthly BJJ",
+      "description": "Monthly BJJ training at Wack Wack, Mandaluyong.",
+      "price": "2600",
+      "popular": false
+    },
+    {
+      "section": "Yoga & Mobility",
+      "plan": "Single Class",
+      "description": "Single Yoga / Mobility class.",
+      "price": "500",
+      "popular": false
+    },
+    {
+      "section": "Yoga & Mobility",
+      "plan": "5-Class Pack",
+      "description": "5 classes, valid for 30 days.",
+      "price": "2250",
+      "popular": false
+    },
+    {
+      "section": "Yoga & Mobility",
+      "plan": "10-Class Pack",
+      "description": "10 classes, valid for 60 days.",
+      "price": "4000",
+      "popular": true
+    },
+    {
+      "section": "Flexi Pass",
+      "plan": "Introductory Flexi Pass",
+      "description": "Buy 4 sessions, get 5. Try different martial arts programmes. No membership required.",
+      "price": "2000",
+      "popular": false
+    },
+    {
+      "section": "Self-Defence",
+      "plan": "Private 4-Session Package (90 min each)",
+      "description": "Four 90-minute private self-defence sessions, by appointment.",
+      "price": "6000",
       "popular": false
     }
   ]

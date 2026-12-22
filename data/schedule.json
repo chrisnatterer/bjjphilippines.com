@@ -135,6 +135,20 @@
         "hover": "hover:border-emerald-500/40",
         "accent": "text-emerald-400"
       },
+      "taekwondo": {
+        "legend": "Taekwondo",
+        "bg": "bg-violet-500/10",
+        "border": "border-violet-500/20",
+        "hover": "hover:border-violet-500/40",
+        "accent": "text-violet-400"
+      },
+      "yoga": {
+        "legend": "Yoga & Mobility",
+        "bg": "bg-teal-500/10",
+        "border": "border-teal-500/20",
+        "hover": "hover:border-teal-500/40",
+        "accent": "text-teal-400"
+      },
       "selfdefence": {
         "legend": "Self Defence",
         "bg": "bg-sky-500/10",
@@ -158,6 +172,15 @@
     },
     {
       "day": "Mon",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Yoga & Mobility",
+      "type": "yoga",
+      "note": "Group class",
+      "coaches": []
+    },
+    {
+      "day": "Mon",
       "start": "12:45",
       "end": "14:00",
       "title": "BJJ Gi",
@@ -166,6 +189,24 @@
       "coaches": [
         "prof-ziggy-roces"
       ]
+    },
+    {
+      "day": "Mon",
+      "start": "15:00",
+      "end": "21:00",
+      "title": "Self-Defence",
+      "type": "selfdefence",
+      "note": "By appointment, 3pm onwards",
+      "coaches": []
+    },
+    {
+      "day": "Mon",
+      "start": "17:00",
+      "end": "18:30",
+      "title": "Taekwondo",
+      "type": "taekwondo",
+      "note": "Group class",
+      "coaches": []
     },
     {
       "day": "Mon",
@@ -182,7 +223,7 @@
       "day": "Mon",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ - Gi",
+      "title": "BJJ - Gi - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -237,7 +278,7 @@
       "day": "Tue",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ - No Gi",
+      "title": "BJJ - No Gi - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -257,6 +298,15 @@
     },
     {
       "day": "Wed",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Yoga & Mobility",
+      "type": "yoga",
+      "note": "Group class",
+      "coaches": []
+    },
+    {
+      "day": "Wed",
       "start": "12:45",
       "end": "14:00",
       "title": "BJJ - Gi",
@@ -265,6 +315,24 @@
       "coaches": [
         "ziggy-roces"
       ]
+    },
+    {
+      "day": "Wed",
+      "start": "15:00",
+      "end": "21:00",
+      "title": "Self-Defence",
+      "type": "selfdefence",
+      "note": "By appointment, 3pm onwards",
+      "coaches": []
+    },
+    {
+      "day": "Wed",
+      "start": "17:00",
+      "end": "18:30",
+      "title": "Taekwondo",
+      "type": "taekwondo",
+      "note": "Group class",
+      "coaches": []
     },
     {
       "day": "Wed",
@@ -281,7 +349,7 @@
       "day": "Wed",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ - Gi Beginners",
+      "title": "BJJ - Gi Beginners - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -336,7 +404,7 @@
       "day": "Thu",
       "start": "19:30",
       "end": "21:00",
-      "title": "BJJ - Gi",
+      "title": "BJJ - Gi - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -356,6 +424,15 @@
     },
     {
       "day": "Fri",
+      "start": "12:00",
+      "end": "13:00",
+      "title": "Yoga & Mobility",
+      "type": "yoga",
+      "note": "Group class",
+      "coaches": []
+    },
+    {
+      "day": "Fri",
       "start": "12:45",
       "end": "14:00",
       "title": "BJJ - Gi",
@@ -364,6 +441,15 @@
       "coaches": [
         "prof-ziggy-roces"
       ]
+    },
+    {
+      "day": "Fri",
+      "start": "15:00",
+      "end": "21:00",
+      "title": "Self-Defence",
+      "type": "selfdefence",
+      "note": "By appointment, 3pm onwards",
+      "coaches": []
     },
     {
       "day": "Fri",
@@ -380,7 +466,7 @@
       "day": "Fri",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ-  Gi Beginners",
+      "title": "BJJ-  Gi Beginners - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -413,7 +499,7 @@
       "day": "Sat",
       "start": "09:00",
       "end": "11:00",
-      "title": "BJJ - Gi all levels",
+      "title": "BJJ - Gi all levels - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -430,6 +516,15 @@
       "coaches": [
         "prof-luan"
       ]
+    },
+    {
+      "day": "Sat",
+      "start": "10:30",
+      "end": "12:00",
+      "title": "BJJ Competition Training",
+      "type": "bjj",
+      "note": "Group class",
+      "coaches": []
     },
     {
       "day": "Sat",
@@ -457,7 +552,7 @@
       "day": "Sun",
       "start": "09:00",
       "end": "11:00",
-      "title": "BJJ No Gi",
+      "title": "BJJ No Gi - Wack Wack",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -469,7 +564,7 @@
       "start": "10:00",
       "end": "11:00",
       "title": "BJJ Kids  — All ages",
-      "type": "judo",
+      "type": "bjj",
       "note": "Group class",
       "coaches": [
         "luan-schedule-tba"
@@ -480,7 +575,7 @@
       "start": "12:30",
       "end": "14:00",
       "title": "Karate / Jiu Jitsu Fighting",
-      "type": "bjj",
+      "type": "karate",
       "note": "Group class",
       "coaches": [
         "sensie-rick"
