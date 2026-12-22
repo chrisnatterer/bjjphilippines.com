@@ -18,7 +18,7 @@
       "section": "BJJ",
       "plan": "Adults Monthly BJJ",
       "description": "Unlimited group BJJ classes all month.",
-      "price": "3500",
+      "price": "3600",
       "popular": true
     },
     {
@@ -60,7 +60,7 @@
       "section": "Muay Thai",
       "plan": "Monthly Muay Thai",
       "description": "Unlimited group Muay Thai classes all month.",
-      "price": "3000",
+      "price": "3200",
       "popular": true
     },
     {
@@ -74,7 +74,7 @@
       "section": "Boxing",
       "plan": "Monthly",
       "description": "Unlimited group Boxing classes all month.",
-      "price": "3000",
+      "price": "3200",
       "popular": true
     },
     {
