@@ -32,7 +32,7 @@ DAY_FULL = {
     "Mon": "Monday", "Tue": "Tuesday", "Wed": "Wednesday", "Thu": "Thursday",
     "Fri": "Friday", "Sat": "Saturday", "Sun": "Sunday",
 }
-HOUR_PX = 60  # one hour = 60px in the desktop grid
+HOUR_PX = 100  # one hour is 100px; keep short classes and coaches readable
 
 # The page shows one tab per discipline group so the timetable isn't cluttered.
 # Each class type (see TYPES in sync_schedule.py) belongs to one group; a type
@@ -145,31 +145,30 @@ def coach_row_desktop(coaches, meta) -> str:
         c = meta["coaches"][slug]
         if i > 0:
             parts.append('<span class="text-warm-gray">&</span>')
-        parts.append(
-            f'<img src="{c["img"]}" alt="" class="w-4 h-4 rounded-full object-cover">'
-            f'<span class="text-warm-dark font-medium">{c["short"]}</span>'
-        )
+        if c.get("img"):
+            parts.append(f'<img src="{c["img"]}" alt="" class="w-4 h-4 rounded-full object-cover">')
+        parts.append(f'<span class="text-warm-dark font-medium">{esc(c["short"])}</span>')
     return f'<div class="flex items-center gap-1.5 mt-1">{"".join(parts)}</div>'
 
 
 def desktop_block(c, meta, start_h) -> str:
     t = meta["types"][c["type"]]
-    top = mins(c["start"]) - start_h * 60
-    height = mins(c["end"]) - mins(c["start"])
+    top = (mins(c["start"]) - start_h * 60) * HOUR_PX / 60
+    height = (mins(c["end"]) - mins(c["start"])) * HOUR_PX / 60
     ncols = c.get("_ncols", 1)
     col = c.get("_col", 0)
 
     if ncols == 1:
         pos_cls = "left-1 right-1 "
-        geo = f"top: {top}px; height: {height}px;"
+        geo = f"top: {top:g}px; height: {height:g}px;"
     else:
         w = 100.0 / ncols
         pos_cls = ""
-        geo = (f"top: {top}px; height: {height}px; "
+        geo = (f"top: {top:g}px; height: {height:g}px; "
                f"left: calc({col * w:.2f}% + 2px); width: calc({w:.2f}% - 4px);")
 
     coaches = c.get("coaches", [])
-    is_link = len(coaches) == 1
+    is_link = len(coaches) == 1 and meta["coaches"][coaches[0]].get("profile", True)
     hover = f' {t["hover"]} transition-colors' if is_link else ""
     cls = f'absolute {pos_cls}{t["bg"]} border {t["border"]} rounded p-2 text-xs{hover} overflow-hidden'
 
@@ -209,7 +208,7 @@ def build_grid(data, classes) -> str:
     time_col = f'<div class="relative">{"".join(labels)}</div>'
 
     stripe = ('style="background-image: repeating-linear-gradient(to bottom, transparent, '
-              'transparent 59px, rgba(243,238,232,0.08) 59px, rgba(243,238,232,0.08) 60px);"')
+              'transparent 99px, rgba(243,238,232,0.08) 99px, rgba(243,238,232,0.08) 100px);"')
 
     day_cols = []
     for day in DAYS:
@@ -247,9 +246,9 @@ def coach_row_mobile(coaches, meta) -> str:
         return ""
     if len(coaches) == 1:
         c = meta["coaches"][coaches[0]]
-        return (f'<div class="flex items-center gap-2 mt-2">'
-                f'<img src="{c["img"]}" alt="" class="w-5 h-5 rounded-full object-cover">'
-                f'<span class="text-warm-gray text-sm">{c["name"]}</span></div>')
+        img = f'<img src="{c["img"]}" alt="" class="w-5 h-5 rounded-full object-cover">' if c.get("img") else ""
+        return (f'<div class="flex items-center gap-2 mt-2">{img}'
+                f'<span class="text-warm-gray text-sm">{esc(c["name"])}</span></div>')
     parts = []
     for i, slug in enumerate(coaches):
         c = meta["coaches"][slug]
@@ -266,7 +265,7 @@ def coach_row_mobile(coaches, meta) -> str:
 def mobile_block(c, meta) -> str:
     t = meta["types"][c["type"]]
     coaches = c.get("coaches", [])
-    is_link = len(coaches) == 1
+    is_link = len(coaches) == 1 and meta["coaches"][coaches[0]].get("profile", True)
     base = f'{t["bg"]} border {t["border"]} rounded-lg p-4'
     cls = f'{base} block {t["hover"]} transition-colors' if is_link else base
 
@@ -471,3 +470,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
