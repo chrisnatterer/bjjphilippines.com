@@ -9,6 +9,34 @@
   }
 
   const menu = document.getElementById('mobile-menu');
+
+  // Keep every page's navigation and footer aligned with the KMA homepage.
+  function ensureNavLink(container, href, label, before, mobile) {
+    if (!container || container.querySelector('a[href="' + href + '"]')) return;
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    if (mobile) a.className = 'm';
+    const target = container.querySelector(before);
+    container.insertBefore(a, target || null);
+  }
+  const links = nav && nav.querySelector('.kma-links');
+  ensureNavLink(links, '/#programs', 'Programmes', 'a', false);
+  ensureNavLink(links, '/affiliates/', 'Affiliated Gyms', 'a[href="/contact/"]', false);
+  ensureNavLink(menu, '/#programs', 'Programmes', 'a.m', true);
+  ensureNavLink(menu, '/affiliates/', 'Affiliated Gyms', 'a[href="/contact/"]', true);
+  if (links) {
+    if (location.pathname.startsWith('/programs/')) links.querySelector('a[href="/#programs"]')?.setAttribute('aria-current', 'page');
+    if (location.pathname.startsWith('/affiliates/')) links.querySelector('a[href="/affiliates/"]')?.setAttribute('aria-current', 'page');
+  }
+  if (location.pathname.startsWith('/rates/')) document.body.classList.add('kma-rates');
+  document.querySelectorAll('footer.kma-footer li').forEach(li => {
+    if (li.textContent.trim() === 'Sun: 8am–5pm') li.textContent = 'Sun & Holidays: 8am–5pm';
+  });
+  document.querySelectorAll('footer.kma-footer a.fb').forEach(a => {
+    a.href = 'https://www.facebook.com/100065592635537/';
+  });
+
   const open = document.getElementById('menu-toggle');
   const close = document.getElementById('menu-close');
   if (menu && open && close) {
