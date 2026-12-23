@@ -31,6 +31,33 @@
   var errEl = document.getElementById("form-error");
   var doneEl = document.getElementById("step-done");
   var classStep = document.getElementById("step-class");
+  var messageEl = document.getElementById("booking-message");
+  var copyBtn = document.getElementById("copy-booking");
+  var copyStatus = document.getElementById("copy-status");
+  function selectBookingMessage() {
+    messageEl.focus();
+    messageEl.select();
+    messageEl.setSelectionRange(0, messageEl.value.length);
+  }
+  function copyBookingMessage() {
+    if (!messageEl || !messageEl.value) return;
+    function fallback() {
+      selectBookingMessage();
+      try {
+        if (document.execCommand("copy")) {
+          copyStatus.textContent = "Copied. Open Messenger and paste the details into your chat.";
+          return;
+        }
+      } catch (_) {}
+      copyStatus.textContent = "Select and copy the details manually, then open Messenger.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(messageEl.value).then(function () {
+        copyStatus.textContent = "Copied. Open Messenger and paste the details into your chat.";
+      }, fallback);
+    } else { fallback(); }
+  }
+  if (copyBtn && messageEl && copyStatus) copyBtn.addEventListener("click", copyBookingMessage);
 
   var sessions = [];
   var filter = "all";
@@ -203,6 +230,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError("Please enter a valid email address.");
     showError("");
 
+    var booking = selected;
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     btn.textContent = "Booking…";
@@ -210,8 +238,8 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        date: selected.date, day: selected.day, start: selected.start, end: selected.end,
-        title: selected.rawTitle, name: name, phone: phone, email: email, website: f.website.value,
+        date: booking.date, day: booking.day, start: booking.start, end: booking.end,
+        title: booking.rawTitle, name: name, phone: phone, email: email, website: f.website.value,
       }),
     })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
@@ -220,11 +248,24 @@
         classStep.classList.add("hidden");
         form.classList.add("hidden");
         document.getElementById("done-text").innerHTML =
-          esc(name.split(" ")[0]) + ", you're registered for <strong class=\"text-warm-dark\">" + esc(selected.title) +
-          "</strong> on " + esc(selected.dateLabel) + ", " + esc(selected.start) + "–" + esc(selected.end) +
-          " at KMA " + esc(LOCS[selected.location].label) + ".";
+          esc(name.split(" ")[0]) + ", you're registered for <strong class=\"text-warm-dark\">" + esc(booking.title) +
+          "</strong> on " + esc(booking.dateLabel) + ", " + esc(booking.start) + "–" + esc(booking.end) +
+          " at KMA " + esc(LOCS[booking.location].label) + ".";
         var dl = document.getElementById("done-loc");
-        dl.href = LOCS[selected.location].href;
+        dl.href = LOCS[booking.location].href;
+        if (messageEl) {
+          messageEl.value = [
+            "Hello KMA! I have booked a class online.",
+            "Name: " + name,
+            "Mobile: " + phone,
+            "Email: " + email,
+            "Programme: " + booking.title,
+            "Location: KMA " + LOCS[booking.location].label,
+            "Date: " + booking.dateLabel + " (" + booking.date + ")",
+            "Time: " + booking.start + "–" + booking.end + " (Manila time)",
+          ].join("\n");
+          if (copyStatus) copyStatus.textContent = "";
+        }
         doneEl.classList.remove("hidden");
         doneEl.scrollIntoView({ behavior: "smooth", block: "center" });
         doneEl.focus({ preventScroll: true });
@@ -249,3 +290,4 @@
       listEl.innerHTML = '<p class="text-warm-gray">Could not load the schedule. Please <a href="/contact/" class="text-accent">contact us</a> to book a class.</p>';
     });
 })();
+
