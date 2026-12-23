@@ -8,8 +8,8 @@ the /schedule/ page regenerates. Then commit + push to deploy.
 
     python3 scripts/sync_schedule.py
 
-Reads the sheet via the gws CLI (same auth as build_roster.py). The sheet is the
-source of truth; anything typed there overwrites schedule.json on the next run.
+Reads the sheet via the gws CLI (same auth as build_roster.py). The website schedule JSON is now the source of truth. The legacy sheet import
+is available only via the explicit --import-sheet flag.
 
 Sheet:  https://docs.google.com/spreadsheets/d/1uGLeVuB3Goy1mCnbU0UgPsadHHI2JqW6ur9HwUIXtP8/edit
 """
@@ -93,6 +93,10 @@ def norm_time(t: str) -> str:
 
 
 def main() -> None:
+    if "--import-sheet" not in sys.argv:
+        # The nightly workflow rebuilds approved website data without overwriting it.
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_schedule.py")], check=True)
+        return
     rows = sheets.get_values(SHEET_ID, "Schedule!A2:H")
     coaches: dict[str, dict] = {}
     classes: list[dict] = []
@@ -149,3 +153,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
