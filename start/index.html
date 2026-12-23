@@ -119,7 +119,7 @@
       </div>
       <p id="form-error" class="hidden mt-5 text-sm text-red-400" role="alert"></p>
       <button type="submit" class="mt-8 w-full sm:w-auto bg-terracotta hover:bg-terracotta-light text-cream px-10 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors disabled:opacity-50">Book my class</button>
-      <p class="text-warm-gray-light text-xs mt-4">We only use your details to confirm your class and contact you about it.</p>
+      <p class="text-warm-gray-light text-xs mt-4">We use your details to confirm your class and contact you about it. After booking, you can also choose to share your booking details directly with KMA on Messenger.</p>
     </form>
 
     <!-- Done -->
@@ -128,6 +128,17 @@
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-warm-dark mb-4">See you on the mat</h2>
       <p id="done-text" class="text-warm-gray max-w-lg mx-auto"></p>
       <p class="text-warm-gray max-w-lg mx-auto mt-4">Bring comfortable sportswear and water. Arrive about 10 minutes early. Contact KMA if you have questions about equipment.</p>
+      <div class="mt-8 max-w-xl mx-auto p-5 sm:p-6 border border-warm-light bg-surface text-left rounded-lg">
+        <h3 class="font-display text-xl font-bold text-warm-dark mb-3">Send your booking to KMA Messenger</h3>
+        <p class="text-warm-gray text-sm mb-4">Your booking is saved. Copy the details below, open Messenger, then paste and tap Send so our team can follow up.</p>
+        <label for="booking-message" class="block text-warm-gray font-semibold text-sm mb-2">Your booking details</label>
+        <textarea id="booking-message" rows="8" readonly class="w-full bg-surface border border-warm-light p-3 text-warm-dark text-sm"></textarea>
+        <div class="flex flex-col sm:flex-row gap-3 mt-4">
+          <button id="copy-booking" type="button" class="border-2 border-warm-dark/15 hover:border-terracotta text-warm-dark px-5 py-3 font-display font-bold text-sm">Copy details</button>
+          <a id="open-booking-messenger" href="https://m.me/100065592635537" target="_blank" rel="noopener noreferrer" class="bg-terracotta hover:bg-terracotta-light text-cream text-center px-5 py-3 font-display font-bold text-sm">Open KMA Messenger</a>
+        </div>
+        <p id="copy-status" class="text-warm-gray text-sm mt-3" role="status" aria-live="polite"></p>
+      </div>
       <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
         <a id="done-loc" href="/contact/" class="inline-block border-2 border-warm-dark/15 hover:border-terracotta text-warm-dark hover:text-accent px-8 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Directions</a>
         <a href="/schedule/" class="inline-block border-2 border-warm-dark/15 hover:border-terracotta text-warm-dark hover:text-accent px-8 py-4 font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Full schedule</a>
@@ -173,3 +184,4 @@
 <script src="/js/site.js"></script>
 </body>
 </html>
+
