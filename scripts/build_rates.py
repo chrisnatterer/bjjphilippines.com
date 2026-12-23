@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """Regenerate the /rates/ pricing sections from data/rates.json.
 
-Same pattern as build_schedule.py: the rates page is data-driven. A coach edits
-the "KMA Rates" Google Sheet (one row per price card: Section, Plan, Description,
-Price, Popular); sync_rates.py pulls it into data/rates.json; this script rebuilds
-the pricing block in rates/index.html between the <!-- RATES:START/END --> markers.
+Same pattern as build_schedule.py: the rates page is data-driven. Prices are
+edited in data/rates.json (one entry per price card: section, plan, description,
+price, popular), which is the source of truth; this script rebuilds the pricing block in rates/index.html between the <!-- RATES:START/END --> markers.
 
     python3 scripts/build_rates.py
 
 Only the *card content* (plan name, description, price, which card is "Popular")
-comes from the sheet. Section structure — the kicker label, heading, program-page
+comes from data/rates.json. Section structure — the kicker label, heading, program-page
 link, order, and background — lives here in SECTIONS. Adding a whole new sport is
-a code change here (plus a /programs/<slug>/ page); everyday edits are sheet-only.
+a code change here (plus a /programs/<slug>/ page); everyday edits only touch data/rates.json.
 """
 from __future__ import annotations
 

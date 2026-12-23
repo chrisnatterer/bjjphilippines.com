@@ -134,28 +134,28 @@ The domain `bjjphilippines.com` needs to be pointed to wherever you host the sit
 
 ## Data-backed pages: ranks, schedule & rates
 
-Three parts of the site are generated from Google Sheets instead of being edited by hand:
+Three parts of the site are generated from data files instead of being edited by hand. Only the ranks still come from a Google Sheet; schedule and rates are edited in this repository (e.g. with Codex or Claude). Their old sheets are retired and changes there no longer reach the website.
 
-| Page | Google Sheet | Build script | Data file |
+| Page | Source of truth | Build script | Data file |
 |------|--------------|--------------|-----------|
 | `/roster/` (athlete search) | **KMA Rank Tracker** — [open](https://docs.google.com/spreadsheets/d/1_y3UAStU_j6pN9-pCY29ESz4Aogz0LCNtAYGOl-KZEM/edit) | `scripts/build_roster.py` | `data/athletes.json` |
-| `/schedule/` (class timetable) | **KMA Class Schedule** — [open](https://docs.google.com/spreadsheets/d/1uGLeVuB3Goy1mCnbU0UgPsadHHI2JqW6ur9HwUIXtP8/edit) | `scripts/sync_schedule.py` | `data/schedule.json` |
-| `/rates/` (prices) | **KMA Rates** — [open](https://docs.google.com/spreadsheets/d/1f4IUkTTE2Kim4pO5gwore7ZV_fcnM_ghTEpx1c5nNhs/edit) | `scripts/sync_rates.py` | `data/rates.json` |
+| `/schedule/` (class timetable) | `data/schedule.json` | `scripts/sync_schedule.py` | `data/schedule.json` |
+| `/rates/` (prices) | `data/rates.json` | `scripts/sync_rates.py` | `data/rates.json` |
 
 ### How the sync works
 
-These pages update **automatically** — a nightly GitHub Action (~3 AM Manila) reads all three sheets, regenerates the data + pages, and pushes; Cloudflare then redeploys. So an edit in a sheet appears on the website the next morning without anyone running anything.
+These pages update **automatically** — a nightly GitHub Action (~3 AM Manila) reads the Rank Tracker sheet, regenerates the data + pages, and pushes; Cloudflare then redeploys. So an edit in the Rank Tracker appears on the website the next morning without anyone running anything.
 
 If you want a change to go live **immediately** instead of waiting for the nightly run, you can run the sync yourself:
 
-1. **Run the build script locally.** This requires the [`gws` Google Workspace CLI](https://github.com/googleworkspace/google-workspace-cli), signed in to the Google account that owns the sheets:
+1. **Run the build script locally.** This requires the [`gws` Google Workspace CLI](https://github.com/googleworkspace/google-workspace-cli), signed in to the Google account that owns the sheet (only needed for ranks):
    ```
    git pull                             # get the bot's latest first
    python3 scripts/build_roster.py      # ranks / roster
    python3 scripts/sync_schedule.py     # class schedule
    python3 scripts/sync_rates.py        # prices / rates
    ```
-   Each script reads its sheet and rewrites the data file. `sync_schedule.py` and `sync_rates.py` also regenerate their page's HTML from the JSON (via `build_schedule.py` / `build_rates.py`).
+   `build_roster.py` reads the Rank Tracker and rewrites its data file. `sync_schedule.py` and `sync_rates.py` rebuild their pages from the JSON files. Do not add `--import-sheet`: it overwrites the JSON with the retired sheet.
 2. **Commit and push the regenerated files:**
    ```
    git add data/ schedule/ rates/ locations/ index.html
@@ -170,7 +170,7 @@ Notes:
 
 ### Editing the class schedule
 
-Coaches edit the **KMA Class Schedule** sheet directly — one row per class (Day, Start, End, Class, Type, Coach 1, Coach 2, Note); the sheet's *How to edit* tab explains each column. The old timetable was hand-coded with pixel positions; it is now fully data-driven, so nobody needs to touch HTML to change a class.
+Edit `data/schedule.json` (one entry per class), then run `python3 scripts/sync_schedule.py`, commit and push. Nobody needs to touch HTML to change a class.
 
 **Wack Wack classes:** end the class title with `- Wack Wack` (e.g. `BJJ No Gi - Wack Wack`). Those classes then appear under the *Wack Wack* location on `/schedule/` and on the `/locations/wack-wack/` page instead of the Makati timetable; the suffix itself is hidden on the site.
 
@@ -180,7 +180,7 @@ These three belt pages are **generated from the same Rank Tracker sheet** — yo
 
 ### Editing the rates / prices
 
-The gym edits the **KMA Rates** sheet directly — one row per price card (Section, Plan, Description, Price, Popular); the sheet's *How to edit* tab explains each column. Type the price as a plain number (e.g. `3500`) — the website adds the ₱ sign and comma. Tick **Popular** to give a card the highlighted border. Section headings and the "More about …" links live in the code (`scripts/build_rates.py`), so adding a whole new sport is a developer step; everyday price and plan changes are sheet-only.
+Edit `data/rates.json` (one entry per price card: section, plan, description, price, popular), then run `python3 scripts/sync_rates.py`, commit and push. This updates `/rates/` and the homepage price cards. Write the price as a plain number in quotes (e.g. `"3500"`); the website adds the ₱ sign and comma. `"popular": true` gives a card the highlighted border. Section headings and the "More about …" links live in `scripts/build_rates.py`.
 
 ## Pushing changes
 

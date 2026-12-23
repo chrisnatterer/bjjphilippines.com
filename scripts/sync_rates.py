@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Sync data/rates.json from the "KMA Rates" Google Sheet, then rebuild /rates/.
+"""Rebuild /rates/ and the homepage price cards from data/rates.json.
 
-The gym edits the sheet (columns: Section, Plan, Description, Price, Popular —
-one row per price card). This pulls those rows, writes data/rates.json, and runs
-build_rates.py so rates/index.html regenerates. Then commit + push to deploy.
+data/rates.json is the source of truth for prices (one entry per price card:
+section, plan, description, price, popular). Edit it, run this, commit + push.
 
     python3 scripts/sync_rates.py
 
-Reads the sheet via the same helper as the other syncs (service account in CI,
-gws CLI locally). The sheet is the source of truth for card content.
+The old "KMA Rates" Google Sheet is retired. Its import only runs with the
+explicit --import-sheet flag, and that OVERWRITES data/rates.json.
 
 Sheet: https://docs.google.com/spreadsheets/d/1f4IUkTTE2Kim4pO5gwore7ZV_fcnM_ghTEpx1c5nNhs/edit
 """
@@ -33,6 +32,10 @@ TRUE = {"true", "yes", "1", "x", "✓", "checked"}
 
 
 def main() -> None:
+    if "--import-sheet" not in sys.argv:
+        # Nightly job: rebuild from the website data without overwriting it.
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_rates.py")], check=True)
+        return
     rows = sheets.get_values(SHEET_ID, "Rates!A2:E")
     cards = []
     warnings = []
