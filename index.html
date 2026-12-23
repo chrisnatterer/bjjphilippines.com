@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" href="/favicon-32x32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/js/next-training.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -253,8 +252,9 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 .hero-bg img{filter:blur(2.7px);transform:scale(1.012)}
 .hero-bg:has(img[src$="openmat-christmas-2025.JPG"]){overflow:hidden}
 .hero-bg img[src$="openmat-christmas-2025.JPG"]{filter:none;transform:none}
+.hero-bg img[src*="/images/programs/"]{filter:none;transform:none}
 .strip img,.closer img{filter:blur(3px)}
-.card .ph img,.card:hover .ph img{filter:blur(1px)}
+.card .ph img,.card:hover .ph img{filter:none}
 #gyms,#programs,#schedule{scroll-margin-top:88px}
 #gyms li{break-inside:avoid;padding:0}
 #gyms a.gym-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff20}
@@ -441,12 +441,12 @@ nav .logo{width:min(262px,68vw);flex-shrink:0}
   <div class="wrap">
     <div class="head-row"><h2><span class="normalTitle">Pick your<br>discipline</span><span class="pageTitle">FITNESS.<br><span class="red">WELLNESS.</span><br>MARTIAL ARTS.</span></h2><span class="label">Martial arts, fitness &amp; wellness</span></div>
     <div class="grid3">
-      <a class="card" href="/programs/bjj/"><div class="ph"><img src="/images/showcase_bjj.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">01</span><h3>Brazilian Jiu Jitsu</h3></div><p>Gi and No-Gi, noon and evening, beginners to black belts. Our core since day one.</p></div></a>
-      <a class="card" href="/programs/muay-thai/"><div class="ph"><img src="/images/showcase_muaythai.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">02</span><h3>Muay Thai</h3></div><p>Striking, clinch and conditioning. One-on-one sessions daily; weekdays until 9pm.</p></div></a>
-      <a class="card" href="/programs/judo/"><div class="ph"><img src="/images/showcase_judo.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">03</span><h3>Judo</h3></div><p>Throws and groundwork. Tuesday and Thursday evenings; Saturday and Sunday afternoons.</p></div></a>
-      <a class="card" href="/programs/boxing/"><div class="ph"><img src="/images/showcase_boxing2.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">04</span><h3>Boxing</h3></div><p>Footwork, combinations, pad work. Private coaching every day; weekdays until 9pm.</p></div></a>
-      <a class="card" href="/programs/taekwondo/"><div class="ph"><img src="/images/Taekwondo.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">05</span><h3>Taekwondo</h3></div><p>Traditional Korean striking, forms and sparring for adults and kids.</p></div></a>
-      <a class="card" href="/programs/self-defence/"><div class="ph"><img src="/images/selfdefense.jpg" alt=""></div><div class="meta"><div class="top"><span class="num">06</span><h3>Self-Defence</h3></div><p>Practical self-protection. Private lessons Monday, Wednesday and Friday from 3pm, by appointment.</p></div></a>
+      <a class="card" href="/programs/bjj/"><div class="ph"><img src="/images/programs/bjj.webp" alt=""></div><div class="meta"><div class="top"><span class="num">01</span><h3>Brazilian Jiu Jitsu</h3></div><p>Gi and No-Gi, noon and evening, beginners to black belts. Our core since day one.</p></div></a>
+      <a class="card" href="/programs/muay-thai/"><div class="ph"><img src="/images/programs/muay-thai.webp" alt=""></div><div class="meta"><div class="top"><span class="num">02</span><h3>Muay Thai</h3></div><p>Striking, clinch and conditioning. One-on-one sessions daily; weekdays until 9pm.</p></div></a>
+      <a class="card" href="/programs/judo/"><div class="ph"><img src="/images/programs/judo.webp" alt=""></div><div class="meta"><div class="top"><span class="num">03</span><h3>Judo</h3></div><p>Throws and groundwork. Tuesday and Thursday evenings; Saturday and Sunday afternoons.</p></div></a>
+      <a class="card" href="/programs/boxing/"><div class="ph"><img src="/images/programs/boxing.webp" alt=""></div><div class="meta"><div class="top"><span class="num">04</span><h3>Boxing</h3></div><p>Footwork, combinations, pad work. Private coaching every day; weekdays until 9pm.</p></div></a>
+      <a class="card" href="/programs/taekwondo/"><div class="ph"><img src="/images/programs/taekwondo.webp" alt=""></div><div class="meta"><div class="top"><span class="num">05</span><h3>Taekwondo</h3></div><p>Traditional Korean striking, forms and sparring for adults and kids.</p></div></a>
+      <a class="card" href="/programs/self-defence/"><div class="ph"><img src="/images/programs/self-defence.webp" alt=""></div><div class="meta"><div class="top"><span class="num">06</span><h3>Self-Defence</h3></div><p>Practical self-protection. Private lessons Monday, Wednesday and Friday from 3pm, by appointment.</p></div></a>
       <a class="card" href="/programs/yoga/"><div class="ph yoga-card-art" aria-hidden="true"><span>BREATHE.<br>MOVE.<br>BALANCE.</span></div><div class="meta"><div class="top"><span class="num">07</span><h3>Yoga &amp; Mobility</h3></div><p>Flexibility, balance, strength and wellness. Monday, Wednesday and Friday, 12–1 pm at Makati.</p></div></a>
     </div>
   </div>
@@ -668,7 +668,7 @@ nav .logo{width:min(262px,68vw);flex-shrink:0}
   const slides = [
     [heroPhoto.src, 'Team KMA'],
     ['/images/stephen-coaching.jpg', 'On the mat'],
-    ['/images/showcase_boxing2.jpg', 'Boxing']
+    ['/images/programs/boxing.webp', 'Boxing']
   ];
   let slide = 0;
   document.querySelectorAll('.picker button').forEach((button, i) => {
