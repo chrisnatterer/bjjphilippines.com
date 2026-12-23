@@ -16,8 +16,8 @@
         "img": "/images/leo-jb.webp"
       },
       "prof-luan": {
-        "name": "Prof Luan",
-        "short": "Prof",
+        "name": "Prof Luan Jindani",
+        "short": "Luan",
         "img": "/images/prof-luan.webp"
       },
       "prof-brendo-pudan": {
@@ -104,6 +104,12 @@
         "name": "Prof Kendrick",
         "short": "Prof",
         "img": "/images/prof-kendrick.webp"
+      },
+      "dax-tria": {
+        "name": "Dax Tria",
+        "short": "Dax Tria",
+        "img": null,
+        "profile": false
       }
     },
     "types": {
@@ -177,7 +183,9 @@
       "title": "Yoga & Mobility",
       "type": "yoga",
       "note": "Group class",
-      "coaches": []
+      "coaches": [
+        "dax-tria"
+      ]
     },
     {
       "day": "Mon",
@@ -314,7 +322,9 @@
       "title": "Yoga & Mobility",
       "type": "yoga",
       "note": "Group class",
-      "coaches": []
+      "coaches": [
+        "dax-tria"
+      ]
     },
     {
       "day": "Wed",
@@ -360,7 +370,7 @@
       "day": "Wed",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ No Gi Beginners",
+      "title": "BJJ Gi Beginners",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -451,7 +461,9 @@
       "title": "Yoga & Mobility",
       "type": "yoga",
       "note": "Group class",
-      "coaches": []
+      "coaches": [
+        "dax-tria"
+      ]
     },
     {
       "day": "Fri",
@@ -488,7 +500,7 @@
       "day": "Fri",
       "start": "19:00",
       "end": "21:00",
-      "title": "BJJ Open Mat",
+      "title": "BJJ No-Gi Open Mat",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -519,9 +531,9 @@
     },
     {
       "day": "Sat",
-      "start": "09:00",
-      "end": "10:30",
-      "title": "BJJ Fundimentals",
+      "start": "08:30",
+      "end": "10:00",
+      "title": "BJJ Fundamentals (Adults)",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
@@ -541,14 +553,15 @@
     },
     {
       "day": "Sat",
-      "start": "10:30",
+      "start": "10:00",
       "end": "11:30",
-      "title": "BJJ  Kids - All ages",
+      "title": "Kids BJJ — All ages",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
         "prof-luan"
-      ]
+      ],
+      "shortTitle": "Kids BJJ"
     },
     {
       "day": "Sat",
@@ -557,7 +570,8 @@
       "title": "BJJ Competition Training",
       "type": "bjj",
       "note": "Group class",
-      "coaches": []
+      "coaches": [],
+      "shortTitle": "BJJ Competition"
     },
     {
       "day": "Sat",
@@ -595,19 +609,20 @@
     {
       "day": "Sun",
       "start": "10:00",
-      "end": "11:00",
-      "title": "BJJ Kids  — All ages",
+      "end": "11:30",
+      "title": "Kids BJJ — All ages",
       "type": "bjj",
       "note": "Group class",
       "coaches": [
-        "luan-schedule-tba"
-      ]
+        "prof-luan"
+      ],
+      "shortTitle": "Kids BJJ"
     },
     {
       "day": "Sun",
       "start": "12:30",
       "end": "14:00",
-      "title": "Karate / Jiu Jitsu Fighting",
+      "title": "Karate / Fighting System",
       "type": "karate",
       "note": "Group class",
       "coaches": [
