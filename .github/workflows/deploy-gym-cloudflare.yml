@@ -1,0 +1,40 @@
+name: Deploy to gym Cloudflare
+
+# Uploads the site to the Pages project "bjjphilippines" in the gym's own
+# Cloudflare account. Runs on every push to main, and after the nightly sheet
+# sync (its pushes use GITHUB_TOKEN, which never triggers "push" workflows).
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Sync sheets to site"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-gym-cloudflare
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Remove files that are not part of the website
+        run: |
+          echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          rm -rf .git .github scripts CLAUDE.md HANDOVER.md README.md build.sh .gitignore
+
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 950334c8a7ae6486076d2df5306d06f0
+        run: npx --yes wrangler@4.64.0 pages deploy . --project-name bjjphilippines --branch main --commit-hash "$SHA"
