@@ -301,23 +301,143 @@ def build_mobile(data, classes) -> str:
 # ---------------------------------------------------------------------------
 # One panel per discipline group (toggled by the tabs on the page)
 # ---------------------------------------------------------------------------
+FILTERS = [
+    ("all", "All classes"),
+    ("grappling", "BJJ & Judo"),
+    ("striking", "Striking & Taekwondo"),
+    ("wellness", "Yoga & Mobility"),
+]
+
+COMPACT_CSS = """
+/* KMA light, compact weekly timetable */
+.kma-week{display:grid;gap:0;font-size:16px;line-height:1.3;color:#202428;background:#fff;border:1px solid #dedfe1;border-radius:8px;overflow:hidden}
+.kma-week-header,.kma-week-day{display:grid;grid-template-columns:116px minmax(0,1.8fr) minmax(0,1fr);gap:10px;align-items:start}
+.kma-week-header{background:#f4f4f2;padding:10px 12px;font-size:16px;font-weight:800;border-bottom:1px solid #dce0e2;color:#292c2f}
+.kma-week-day{padding:8px 12px;border-bottom:1px solid #e1e3e5}
+.kma-week-day:last-child{border-bottom:0}
+.kma-week-day h3{margin:0;padding:6px 0;font-size:18px;font-weight:800;letter-spacing:0;color:#26282c}
+.kma-week-classes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;align-content:start;min-width:0}
+.kma-week-private{grid-template-columns:minmax(0,1fr)}
+.kma-week-entry{display:block;padding:7px 8px;border-left:3px solid #bc3024;border-radius:3px;background:#faf9f7;color:#202428;text-decoration:none;min-width:0;line-height:1.28}
+.kma-week-entry[data-discipline=yoga]{border-left-color:#287e74;background:#f0f8f6}
+.kma-week-entry[data-discipline=striking]{border-left-color:#b28028;background:#fffaf0}
+.kma-week-entry[data-discipline=taekwondo]{border-left-color:#6855a5;background:#f6f3fb}
+.kma-week-entry[data-discipline=selfdefence]{border-left-color:#41769b;background:#f2f7fb}
+.kma-week-entry[data-discipline=judo]{border-left-color:#63717c;background:#f3f5f6}
+.kma-week-entry[data-discipline=karate]{border-left-color:#3f8a56;background:#f1f8f3}
+.kma-week-entry:hover:is(a){outline:2px solid #bc3024;outline-offset:-2px}
+.kma-week-name{display:block;font-size:17px;font-weight:750;color:#202428;overflow-wrap:break-word}
+.kma-week-time{display:block;font-size:16px;line-height:1.35;font-weight:700;color:#a62b20;font-variant-numeric:tabular-nums}
+.kma-week-coach{display:block;font-size:14px;font-weight:500;color:#4b5156;line-height:1.3}
+.kma-week-empty{display:block;color:#697078;font-size:15px;padding:5px 0}
+.kma-week-category{display:none;font-size:15px;font-weight:750;margin:3px 0 5px;color:#3f4448}
+.kma-week.no-private .kma-week-header,.kma-week.no-private .kma-week-day{grid-template-columns:116px minmax(0,1fr)}
+.kma-week.no-private .kma-week-header>div:last-child,.kma-week.no-private .kma-week-private-wrapper{display:none}
+.kma-week.no-private .kma-week-classes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kma-schedule-hero{background:#f6f6f4!important;padding:34px 18px 26px;text-align:center;color:#202428!important;border-bottom:1px solid #e3e5e6}
+.kma-schedule-hero h1{font-size:clamp(34px,4.5vw,54px);line-height:1.06;font-weight:850;margin:0 0 8px;color:#202428}
+.kma-schedule-hero p{font-size:17px;line-height:1.4;margin:0;color:#50565a}
+.kma-schedule-section{background:#fff!important;padding:18px 0 35px;color:#202428!important}
+.kma-schedule-section .loc-tab{padding:10px 13px;background:#fafaf9;border-radius:5px}
+.kma-schedule-section .loc-tab[aria-selected=true]{background:#fff1ee}
+.kma-schedule-section .schedule-tab{padding:9px 15px;letter-spacing:0;font-size:16px;text-transform:none;border-radius:5px}
+.kma-schedule-section .schedule-tab[aria-selected=true]{background:#b82c21;color:#fff}
+.kma-schedule-section [data-loc-only]{font-size:15px;margin-bottom:12px}
+.kma-schedule-section [data-group-tabs]{margin-bottom:12px}
+#schedule{background:#fff!important;color:#202428!important}
+#schedule .tabs {border-color:#dddfe1;border-radius:5px}
+#schedule .tabs button{font-size:16px;padding:8px 12px;letter-spacing:0;text-transform:none;font-weight:700}
+#schedule .tabs button[aria-selected=true]{background:#b82c21;color:#fff}
+#schedule .head-row{margin-bottom:14px}
+#schedule [data-home-panel][hidden]{display:none!important}
+@media(min-width:901px) and (max-width:1150px){.kma-week-header,.kma-week-day{grid-template-columns:94px minmax(0,1.6fr) minmax(0,1fr);gap:7px;padding-left:8px;padding-right:8px}.kma-week-name{font-size:16px}}
+@media(max-width:900px){
+ .kma-week-header{display:none}
+ .kma-week-day,.kma-week.no-private .kma-week-day{grid-template-columns:1fr;gap:5px;padding:9px 10px}
+ .kma-week-day h3{font-size:19px;padding:0 0 3px}
+ .kma-week-category{display:block}
+ .kma-week.no-private .kma-week-classes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kma-week-private{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:470px){
+ .kma-week-classes,.kma-week-private,.kma-week.no-private .kma-week-classes{grid-template-columns:1fr}
+ .kma-week-day{padding:9px}
+ .kma-week-entry{padding:5px 8px}
+ .kma-week-name{font-size:17px}
+ .kma-week-time{font-size:16px}
+}
+"""
+
+def filter_classes(classes, key):
+    return classes if key == "all" else [c for c in classes if group_of(c["type"]) == key]
+
+def appointment(c):
+    return c["type"] in {"striking", "selfdefence"} or bool(re.search(r"appointment|1-on-1|private", c.get("note", ""), re.I))
+
+def week_entries(classes, meta, compact=False):
+    if not classes:
+        return '<span class="kma-week-empty">&mdash;</span>'
+    grouped = []
+    for c in sorted(classes, key=lambda x: (mins(x["start"]), mins(x["end"]))):
+        key = (c["title"], tuple(c.get("coaches", [])), c["type"], appointment(c))
+        # Merge only availability windows for the same private lesson and coach.
+        existing = next((x for x in grouped if x["key"] == key and appointment(c)), None)
+        if existing:
+            existing["times"].append(f'{c["start"]}–{c["end"]}')
+        else:
+            grouped.append({"key": key, "class": c, "times": [f'{c["start"]}–{c["end"]}']})
+    result = []
+    for item in grouped:
+        c = item["class"]
+        coach_ids = c.get("coaches", [])
+        coach = " &amp; ".join(esc(meta["coaches"][i]["short" if compact else "name"]) for i in coach_ids)
+        note = "1-on-1" if c["type"] == "striking" else "By appointment" if appointment(c) else ""
+        extra = " · ".join(x for x in (note, coach) if x)
+        name = esc(c["title"])
+        times = "<br>".join(esc(x) for x in item["times"])
+        content = f'<span class="kma-week-name">{name}</span><span class="kma-week-time">{times}</span>'
+        if extra:
+            content += f'<span class="kma-week-coach">{extra}</span>'
+        attrs = f'class="kma-week-entry" data-discipline="{esc(c["type"])}"'
+        if len(coach_ids) == 1 and meta["coaches"][coach_ids[0]].get("profile", True) and not compact:
+            result.append(f'<a {attrs} href="/coaches/{coach_ids[0]}/">{content}</a>')
+        else:
+            result.append(f'<div {attrs}>{content}</div>')
+    return "".join(result)
+
+def compact_week(data, classes, compact=False):
+    has_private = any(appointment(c) for c in classes)
+    rows = []
+    for day in DAYS:
+        day_classes = [c for c in classes if c["day"] == day]
+        if not day_classes:
+            continue
+        group = week_entries([c for c in day_classes if not appointment(c)], data["meta"], compact)
+        private = week_entries([c for c in day_classes if appointment(c)], data["meta"], compact)
+        rows.append(
+            f'<section class="kma-week-day" aria-label="{DAY_FULL[day]}">'
+            f'<h3>{DAY_FULL[day]}</h3>'
+            '<div><p class="kma-week-category">Group classes</p>'
+            f'<div class="kma-week-classes">{group}</div></div>'
+            '<div class="kma-week-private-wrapper"><p class="kma-week-category">Private lessons &amp; appointments</p>'
+            f'<div class="kma-week-classes kma-week-private">{private}</div></div></section>'
+        )
+    no_private = "" if has_private else " no-private"
+    return (f'<div class="kma-week{no_private}">'
+            '<div class="kma-week-header" aria-hidden="true"><div>Day</div><div>Group classes</div>'
+            '<div>Private lessons &amp; appointments</div></div>'
+            + "\n".join(rows) + '</div>')
+
 def build_panel(data, loc, group, classes, first) -> str:
-    day_headers = "".join(
-        f'<div class="p-3 text-center font-display font-bold text-warm-dark">{d}</div>' for d in DAYS
-    )
-    hidden = "" if first else " hidden"
-    return (
-        f'<div data-panel="{loc}-{group}" data-loc="{loc}" data-group="{group}" '
-        f'role="tabpanel" class="{hidden.strip()}">'
-        '<div class="hidden lg:block">'
-        f'<div class="grid grid-cols-8 border-b-2 border-warm-light"><div class="p-3"></div>{day_headers}</div>'
-        f'{build_grid(data, classes)}</div>'
-        f'<div class="hidden lg:flex flex-wrap gap-4 mt-8 justify-center">{build_legend(data, classes)}</div>'
-        '<div class="lg:hidden">'
-        '<p class="text-warm-gray text-sm text-center mb-8 italic">View on a larger screen for the full timetable grid.</p>'
-        f'{build_mobile(data, classes)}</div>'
-        '</div>'
-    )
+    hidden = "" if first else "hidden"
+    return (f'<div data-panel="{loc}-{group}" data-loc="{loc}" data-group="{group}" role="tabpanel" class="{hidden}">'
+            + compact_week(data, classes) + '</div>')
+
+def with_compact_css(page):
+    css = '<style id="kma-compact-schedule">' + COMPACT_CSS + '</style>'
+    if '<style id="kma-compact-schedule">' in page:
+        return re.sub(r'<style id="kma-compact-schedule">.*?</style>', lambda _: css, page, flags=re.S)
+    return page.replace('</head>', css + '\n</head>', 1)
 
 
 def replace_region(html: str, name: str, body: str, page: Path = PAGE) -> str:
@@ -392,32 +512,13 @@ def home_cell(classes, meta) -> str:
 
 
 def build_home(data) -> str:
-    meta = data["meta"]
     makati = [c for c in data["classes"] if c["location"] == LOCATIONS[0]["key"]]
     panels = []
-    for i, g in enumerate(GROUPS):
-        group = [c for c in makati if group_of(c["type"]) == g["key"]]
-        # A tab with no evening starts (e.g. all-day 1-on-1 striking) gets one column.
-        split = any(mins(c["start"]) >= EVENING_FROM for c in group)
-        rows = []
-        for day in DAYS:
-            cs = sorted((c for c in group if c["day"] == day), key=lambda c: mins(c["start"]))
-            if not cs:
-                continue
-            if split:
-                day_cs = [c for c in cs if mins(c["start"]) < EVENING_FROM]
-                eve_cs = [c for c in cs if mins(c["start"]) >= EVENING_FROM]
-                cells = f'<td>{home_cell(day_cs, meta)}</td><td>{home_cell(eve_cs, meta)}</td>'
-            else:
-                cells = f'<td>{home_cell(cs, meta)}</td>'
-            rows.append(f'<tr><td class="day">{day}</td>{cells}</tr>')
-        head = "<th>Daytime</th><th>Evening</th>" if split else "<th>Classes</th>"
+    for i, (key, _label) in enumerate(FILTERS):
         hidden = "" if i == 0 else " hidden"
-        panels.append(
-            f'<div data-home-panel="{g["key"]}" role="tabpanel"{hidden}><table class="sched">'
-            f'<thead><tr><th></th>{head}</tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>'
-        )
+        group = filter_classes(makati, key)
+        panels.append(f'<div data-home-panel="{key}" role="tabpanel"{hidden}>'
+                      + compact_week(data, group, compact=True) + '</div>')
     return "\n".join(panels)
 
 
@@ -425,21 +526,19 @@ def main() -> None:
     data = json.loads(DATA.read_text())
     data["classes"] = prepare(data["classes"])
     html = PAGE.read_text()
-    # Add the Wellness tab once; the existing switcher derives groups from panels.
-    if 'data-tab="wellness"' not in html:
-        html = html.replace('data-tab="striking" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Striking</button>', 'data-tab="striking" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Striking</button><button type="button" role="tab" data-tab="wellness" class="schedule-tab px-6 sm:px-8 py-2.5 rounded-full font-display font-bold uppercase tracking-[0.1em] text-sm transition-colors">Wellness</button>')
-        if 'data-tab="wellness"' not in html:
-            raise SystemExit("Wellness tab insertion failed")
-    html = html.replace('inline-flex bg-ink-2/40 rounded-full p-1', 'inline-flex flex-wrap justify-center bg-ink-2/40 rounded-full p-1')
-    # One panel per (location, discipline group) that has classes; the page
-    # script shows one at a time and hides discipline tabs a location lacks.
+    # Keep the default all-disciplines view and filters synchronized.
+    tabs = "".join(f'<button type="button" role="tab" data-tab="{key}" class="schedule-tab font-display font-bold transition-colors" aria-selected="{str(key == "all").lower()}">{esc(label)}</button>' for key, label in FILTERS)
+    html = re.sub(r'(<div class="inline-flex[^"]*" role="tablist" aria-label="Schedule type">).*?(</div>)',
+                  lambda m: m.group(1) + tabs + m.group(2), html, count=1, flags=re.S)
+    html = with_compact_css(html)
     panels = []
     for loc in LOCATIONS:
-        for g in GROUPS:
-            classes = [c for c in data["classes"]
-                       if c["location"] == loc["key"] and group_of(c["type"]) == g["key"]]
+        location_classes = [c for c in data["classes"] if c["location"] == loc["key"]]
+        filters = FILTERS if loc["key"] == "makati" else FILTERS[:1]
+        for key, _label in filters:
+            classes = filter_classes(location_classes, key)
             if classes:
-                panels.append(build_panel(data, loc["key"], g["key"], classes, not panels))
+                panels.append(build_panel(data, loc["key"], key, classes, not panels))
     html = replace_region(html, "PANELS", "\n".join(panels))
     PAGE.write_text(html)
 
@@ -449,12 +548,10 @@ def main() -> None:
         page.write_text(ph)
 
     home = HOME.read_text()
-    if 'data-home-tab="wellness"' not in home:
-        home = home.replace('data-home-tab="striking" aria-selected="false">Striking</button>', 'data-home-tab="striking" aria-selected="false">Striking</button><button type="button" role="tab" data-home-tab="wellness" aria-selected="false">Wellness</button>')
-        if 'data-home-tab="wellness"' not in home:
-            raise SystemExit("Homepage wellness tab insertion failed")
-    if '/* wellness-tab-wrap */' not in home:
-        home = home.replace("</style>", "/* wellness-tab-wrap */ .tabs{flex-wrap:wrap}</style>", 1)
+    home_tabs = "".join(f'<button type="button" role="tab" data-home-tab="{key}" aria-selected="{str(key == "all").lower()}">{esc(label)}</button>' for key, label in FILTERS)
+    home = re.sub(r'(<div class="tabs" role="tablist" aria-label="Schedule type">).*?(</div>)',
+                  lambda m: m.group(1) + home_tabs + m.group(2), home, count=1, flags=re.S)
+    home = with_compact_css(home)
     start, end = "<!-- HOME:SCHEDULE:START -->", "<!-- HOME:SCHEDULE:END -->"
     if start not in home or end not in home:
         raise SystemExit(f"Marker HOME:SCHEDULE not found in {HOME}")
@@ -470,4 +567,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
