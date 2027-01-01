@@ -131,6 +131,22 @@
   document.querySelectorAll('footer.kma-footer li').forEach(li => {
     if (li.textContent.trim() === 'Sun: 8am–5pm') li.textContent = 'Sun & Holidays: 8am–5pm';
   });
+  // Keep FIT branding consistent on legacy-hosted pages as well.
+  document.querySelectorAll('footer p').forEach(p => {
+    if (p.textContent.includes('Part of the international Team Fabricio BJJ family.')) {
+      p.textContent = p.textContent.replace('Part of the international Team Fabricio BJJ family.', 'Part of the Fabricio International Team (FIT) family.');
+    }
+  });
+  document.querySelectorAll('footer a.kma-logo').forEach(a => {
+    a.classList.remove('kma-logo');
+    a.setAttribute('aria-label','KMA Fitness Academy home');
+    a.style.cssText='display:block;width:min(225px,100%);margin:0 0 12px';
+    const fit = document.createElement('img');
+    fit.src='/images/fit-logo.jpeg';
+    fit.alt='Fabricio International Team (FIT) – BJJ FIT Association';
+    fit.style.cssText='display:block;width:100%;height:auto';
+    a.replaceChildren(fit);
+  });
   document.querySelectorAll('footer.kma-footer a.fb').forEach(a => {
     a.href = 'https://www.facebook.com/100065592635537/';
   });
