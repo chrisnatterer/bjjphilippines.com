@@ -28,6 +28,11 @@ jobs:
         with:
           ref: main
 
+      - name: Version the shared navigation script
+        run: |
+          JS_VERSION="$(sha256sum js/site.js | cut -c1-12)"
+          find . -name '*.html' -type f -exec sed -i "s|src=\"/js/site.js\"|src=\"/js/site.js?v=$JS_VERSION\"|g" {} +
+
       - name: Remove files that are not part of the website
         run: |
           echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
