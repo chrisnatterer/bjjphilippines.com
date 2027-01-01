@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ranks | KMA Fitness &amp; Martial Arts</title>
+  <title>Student Rankings | KMA Fitness &amp; Martial Arts</title>
   <meta name="description" content="Brazilian Jiu Jitsu, Muay Thai, Judo &amp; More in Makati, Philippines">
 
   
@@ -66,12 +66,33 @@
       z-index: 1;
     }
   </style>
-</head>
+<style id="kma-student-ranking-hub">
+.rank-hub{background:#f6f5f1;color:#17191a;padding:42px 20px 46px}
+.rank-hub-inner{max-width:1050px;margin:0 auto}
+.rank-hub-kicker{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.17em;color:#b62319}
+.rank-hub h1{font:900 clamp(33px,4.4vw,58px)/1.04 Archivo,Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase;margin:8px 0 10px;color:#17191a}
+.rank-hub-lead{font-size:18px;color:#42464b;line-height:1.5;max-width:700px;margin:0}
+.rank-hub-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 24px}
+.rank-hub-primary,.rank-hub-secondary{display:inline-block;padding:12px 18px;border-radius:7px;font-weight:700;text-decoration:none;font-size:15px}
+.rank-hub-primary{background:#bd2118;color:#fff}.rank-hub-secondary{border:1px solid #85898d;color:#17191a}
+.rank-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.rank-hub-card{position:relative;display:flex;flex-direction:column;align-items:start;gap:8px;padding:19px 18px;background:white;color:#17191a;border:1px solid #d7d7d2;border-radius:9px;text-decoration:none;min-height:124px}
+.rank-hub-card:hover,.rank-hub-card:focus-visible{border-color:#bd2118;outline:2px solid #bd2118;outline-offset:2px}
+.rank-hub-card strong{font:800 21px Archivo,Arial,sans-serif;line-height:1.15}
+.rank-hub-card small{font-size:14px;line-height:1.35;color:#54585b}
+.rank-hub-swatch{position:relative;width:65px;height:16px;border-radius:3px;border:1px solid #777;display:inline-block}
+.rank-hub-swatch i{position:absolute;right:5px;top:0;bottom:0;width:4px;background:#292b2c}
+.rank-hub-card:first-child .rank-hub-swatch i{background:#c92325}
+.rank-hub-junior{display:flex;gap:3px;height:16px}.rank-hub-junior i{width:14px;border:1px solid #777;border-radius:2px;background:#f7f7f1}.rank-hub-junior i:nth-child(2){background:#929292}.rank-hub-junior i:nth-child(3){background:#eec53c}.rank-hub-junior i:nth-child(4){background:#ec8b28}.rank-hub-junior i:nth-child(5){background:#21994b}
+.rank-hub-arrow{position:absolute;right:16px;top:17px;font-size:25px;color:#b62319}
+#rank-leadership{scroll-margin-top:100px;padding-block:42px}
+@media(max-width:710px){.rank-hub{padding:28px 15px 33px}.rank-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rank-hub-card{padding:14px 13px;min-height:114px}.rank-hub-card strong{font-size:18px}.rank-hub-card small{font-size:13px}.rank-hub-lead{font-size:16px}}
+</style></head>
 <body class="font-body text-warm-dark bg-ink">
   <nav id="nav">
   <div class="kma-wrap">
     <a href="/" class="kma-logo">KMA<span>.</span></a>
-    <div class="kma-links"><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/" aria-current="page">Ranks</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">Wack Wack</a></div>
+    <div class="kma-links"><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/" aria-current="page">Student Rankings</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">KMA Wack Wack</a><a href="/affiliates/">Affiliated Gyms</a></div>
     <a href="/start/" class="kma-btn">Start training</a>
     <button class="kma-menu-btn" id="menu-toggle" aria-label="Open menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -80,10 +101,11 @@
   <button class="kma-menu-btn" id="menu-close" aria-label="Close menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg></button>
   <a class="m" href="/schedule/">Schedule</a>
   <a class="m" href="/rates/">Rates</a>
-  <a class="m" href="/ranks/" aria-current="page">Ranks</a>
+  <a class="m" href="/ranks/" aria-current="page">Student Rankings</a>
   <a class="m" href="/about/">About</a>
   <a class="m" href="/contact/">Contact</a>
-  <a class="m" href="/locations/wack-wack/">Wack Wack</a>
+  <a class="m" href="/locations/wack-wack/">KMA Wack Wack</a>
+  <a class="m" href="/affiliates/">Affiliated Gyms</a>
   <a href="/start/" class="kma-btn">Start training</a>
 </div>
 
@@ -91,20 +113,17 @@
     
 <div class="pt-20">
   
-<!-- Hero banner -->
-<section class="relative py-32 bg-night overflow-hidden grain">
-  <div class="absolute inset-0 opacity-15">
-    <img src="/images/blackbelt-promotion-romeo-with-stephen.jpg" alt="" class="w-full h-full object-cover">
-  </div>
-  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
-    <p class="text-gold font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Team Fabricio Philippines</p>
-    <h1 class="font-display text-5xl sm:text-6xl font-extrabold text-cream mb-4">Ranks & Leadership</h1>
-    <p class="text-cream/60 text-lg max-w-2xl mx-auto">Our instructors' credentials and the BJJ belt system at KMA.</p>
-  </div>
-</section>
+<section id="student-rankings" class="rank-hub">
+<div class="rank-hub-inner">
+<p class="rank-hub-kicker">TEAM FABRICIO PHILIPPINES</p>
+<h1>Student Rankings</h1>
+<p class="rank-hub-lead">Select your belt to see the student rankings and recorded promotion history.</p>
+<div class="rank-hub-actions"><a class="rank-hub-primary" href="/roster/">Search student by name</a><a class="rank-hub-secondary" href="#rank-leadership">Our lineage &amp; leadership</a></div>
+<div class="rank-hub-grid"><a class="rank-hub-card" href="/ranks/black-belt/"><span class="rank-hub-swatch" style="background:#101010"><i></i></span><strong>Black Belt</strong><small>Black belt degrees and promotion history</small><span class="rank-hub-arrow">›</span></a><a class="rank-hub-card" href="/ranks/brown-belt/"><span class="rank-hub-swatch" style="background:#704526"><i></i></span><strong>Brown Belt</strong><small>Brown belt and stripe rankings</small><span class="rank-hub-arrow">›</span></a><a class="rank-hub-card" href="/ranks/purple-belt/"><span class="rank-hub-swatch" style="background:#7937b9"><i></i></span><strong>Purple Belt</strong><small>Purple belt and stripe rankings</small><span class="rank-hub-arrow">›</span></a><a class="rank-hub-card" href="/ranks/blue-belt/"><span class="rank-hub-swatch" style="background:#285dc9"><i></i></span><strong>Blue Belt</strong><small>Blue belt and stripe rankings</small><span class="rank-hub-arrow">›</span></a><a class="rank-hub-card" href="/ranks/white-belt/"><span class="rank-hub-swatch" style="background:#f7f7f1"><i></i></span><strong>White Belt</strong><small>White belt and stripe rankings</small><span class="rank-hub-arrow">›</span></a><a class="rank-hub-card" href="/ranks/juniors/"><span class="rank-hub-junior"><i></i><i></i><i></i><i></i><i></i></span><strong>Junior Grades</strong><small>White, grey, yellow, orange and green belts</small><span class="rank-hub-arrow">›</span></a></div>
+</div></section>
 
 <!-- Leadership -->
-<section class="py-20 bg-ink">
+<section id="rank-leadership" class="py-20 bg-ink">
   <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
     <div class="text-center mb-16 fade-up">
       <p class="text-accent font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Leadership</p>
@@ -258,99 +277,7 @@
   </div>
 </section>
 
-<!-- BJJ Belt System -->
-<section class="py-20 bg-ink">
-  <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
-    <div class="text-center mb-16 fade-up">
-      <p class="text-accent font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Belt System</p>
-      <h2 class="font-display text-4xl sm:text-5xl font-bold text-warm-dark mb-3">BJJ Belt Progression</h2>
-      <p class="text-warm-gray text-lg max-w-2xl mx-auto">The path from white to black belt. Each rank represents years of dedicated training, knowledge, and mat time.</p>
-    </div>
 
-    <!-- Adult Belts -->
-    <div class="space-y-4 mb-12 fade-up">
-      <h3 class="font-display font-bold text-warm-dark text-xl mb-6">Adult Ranks</h3>
-
-      <!-- Black -->
-      <a href="/ranks/black-belt/" class="flex items-center gap-5 bg-surface rounded-lg p-5 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="w-16 h-6 rounded-sm bg-night shrink-0 relative overflow-hidden">
-          <div class="absolute right-1 top-0 bottom-0 w-1 bg-red-700"></div>
-        </div>
-        <div class="flex-1">
-          <h4 class="font-display font-bold text-warm-dark">Black Belt</h4>
-          <p class="text-warm-gray text-sm">Mastery of the fundamentals and beyond. A teacher and lifelong student of the art. Typically requires 8–12 years of dedicated training.</p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <!-- Brown -->
-      <a href="/ranks/brown-belt/" class="flex items-center gap-5 bg-surface rounded-lg p-5 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="w-16 h-6 rounded-sm shrink-0 relative overflow-hidden" style="background-color: #6b3a1f;">
-          <div class="absolute right-1 top-0 bottom-0 w-1 bg-night/80"></div>
-        </div>
-        <div class="flex-1">
-          <h4 class="font-display font-bold text-warm-dark">Brown Belt</h4>
-          <p class="text-warm-gray text-sm">Refining and mastering technique. Preparing for the responsibility of the black belt.</p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <!-- Purple -->
-      <a href="/ranks/purple-belt/" class="flex items-center gap-5 bg-surface rounded-lg p-5 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="w-16 h-6 rounded-sm bg-purple-700 shrink-0 relative overflow-hidden">
-          <div class="absolute right-1 top-0 bottom-0 w-1 bg-night/80"></div>
-        </div>
-        <div class="flex-1">
-          <h4 class="font-display font-bold text-warm-dark">Purple Belt</h4>
-          <p class="text-warm-gray text-sm">Advanced understanding of transitions and strategy. Often begins assisting with instruction.</p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <!-- Blue -->
-      <a href="/ranks/blue-belt/" class="flex items-center gap-5 bg-surface rounded-lg p-5 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="w-16 h-6 rounded-sm bg-blue-600 shrink-0 relative overflow-hidden">
-          <div class="absolute right-1 top-0 bottom-0 w-1 bg-night/80"></div>
-        </div>
-        <div class="flex-1">
-          <h4 class="font-display font-bold text-warm-dark">Blue Belt</h4>
-          <p class="text-warm-gray text-sm">A solid technical foundation. Building a personal game and linking techniques together.</p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-
-      <!-- White -->
-      <a href="/ranks/white-belt/" class="flex items-center gap-5 bg-surface rounded-lg p-5 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="w-16 h-6 rounded-sm bg-white border-2 border-warm-light shrink-0 relative overflow-hidden">
-          <div class="absolute right-1 top-0 bottom-0 w-1 bg-night/80"></div>
-        </div>
-        <div class="flex-1">
-          <h4 class="font-display font-bold text-warm-dark">White Belt</h4>
-          <p class="text-warm-gray text-sm">The beginning of the journey. Learning fundamental positions, escapes, and submissions.</p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <!-- Junior Grades -->
-    <div class="fade-up">
-      <h3 class="font-display font-bold text-warm-dark text-xl mb-4">Junior Grades</h3>
-      <a href="/ranks/juniors/" class="flex items-center gap-5 bg-surface rounded-lg p-6 border border-warm-light hover:border-terracotta/30 hover:shadow-md transition-all duration-300 group">
-        <div class="flex gap-2 shrink-0">
-          <div class="w-10 h-5 rounded-sm bg-green-600"></div>
-          <div class="w-10 h-5 rounded-sm bg-orange-500"></div>
-          <div class="w-10 h-5 rounded-sm bg-yellow-400"></div>
-        </div>
-        <div class="flex-1">
-          <p class="text-warm-gray leading-relaxed">
-            Children and teenagers follow a separate belt system with additional ranks between white and blue. Junior grades include <strong class="text-warm-dark">white, grey, yellow, orange, and green belts</strong> — each recognizing growth in technique, discipline, and mat time before transitioning to the adult ranking system at age 16.
-          </p>
-        </div>
-        <svg class="w-5 h-5 text-warm-gray-light group-hover:text-accent group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
 
 <!-- Promotion Photos -->
 <section class="py-20 bg-ink-2">

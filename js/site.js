@@ -22,9 +22,17 @@
   }
   const links = nav && nav.querySelector('.kma-links');
   ensureNavLink(links, '/#programs', 'Programmes', 'a', false);
-  ensureNavLink(links, '/affiliates/', 'Affiliated Gyms', 'a[href="/contact/"]', false);
   ensureNavLink(menu, '/#programs', 'Programmes', 'a.m', true);
-  ensureNavLink(menu, '/affiliates/', 'Affiliated Gyms', 'a[href="/contact/"]', true);
+  // Student Rankings, KMA Wack Wack and Affiliated Gyms are consistent on every page.
+  for (const [container, mobile] of [[links, false], [menu, true]]) {
+    if (!container) continue;
+    const rank = container.querySelector('a[href="/ranks/"]');
+    if (rank) rank.textContent = 'Student Rankings';
+    const branch = container.querySelector('a[href="/locations/wack-wack/"]');
+    ensureNavLink(container, '/affiliates/', 'Affiliated Gyms', mobile ? 'a[href="/start/"]' : '.unused', mobile);
+    const affiliate = container.querySelector('a[href="/affiliates/"]');
+    if (branch) { branch.textContent = 'KMA Wack Wack'; if (affiliate) branch.after(affiliate); }
+  }
   if (links) {
     if (location.pathname.startsWith('/programs/')) links.querySelector('a[href="/#programs"]')?.setAttribute('aria-current', 'page');
     if (location.pathname.startsWith('/affiliates/')) links.querySelector('a[href="/affiliates/"]')?.setAttribute('aria-current', 'page');

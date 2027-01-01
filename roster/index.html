@@ -60,13 +60,27 @@
     }
     .belt-swatch.white .stripe-zone span { background: #1c1410; }
     .belt-swatch.black .stripe-zone span { background: #c89b3c; }
-  </style>
+  
+.rank-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rank-filter button{display:flex;gap:7px;align-items:center;border:1px solid #b9aca1;border-radius:8px;padding:10px 14px;background:#fff;color:#222;font-size:15px;font-weight:700;cursor:pointer}
+.rank-junior-link{display:flex;align-items:center;padding:10px 14px;color:#222;border:1px solid #b9aca1;border-radius:8px;background:#fff;font-weight:700}.rank-filter button[aria-pressed=true]{background:#b82c21;color:#fff;border-color:#b82c21}
+.filter-swatch{width:20px;height:9px;border:1px solid #aaa;border-radius:2px;display:inline-block}
+.filter-swatch.black{background:#000}.filter-swatch.brown{background:#70462b}.filter-swatch.purple{background:#793ac4}.filter-swatch.blue{background:#2864d8}.filter-swatch.white{background:#fff}
+.rank-order-note{color:#53565a;font-size:14px;margin-top:8px}
+.rank-group-title{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:24px;text-transform:uppercase;margin:24px 0 12px;letter-spacing:.03em}
+.rank-group-title .filter-swatch{width:35px;height:12px}
+#rank-load-more{display:block;margin:20px auto 0;border:1px solid #fff;color:white;background:#b82c21;padding:12px 22px;border-radius:7px;font-weight:700}
+#rank-load-more[hidden]{display:none!important}
+.rank-date{white-space:nowrap;font-size:14px}
+@media(max-width:600px){.rank-filter button{font-size:13px;padding:9px 10px}.rank-group-title{font-size:20px}.rank-date{white-space:normal;font-size:12px;max-width:100px}}
+
+</style>
 </head>
 <body class="font-body text-warm-dark bg-ink">
   <nav id="nav">
   <div class="kma-wrap">
     <a href="/" class="kma-logo">KMA<span>.</span></a>
-    <div class="kma-links"><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/">Ranks</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">Wack Wack</a></div>
+    <div class="kma-links"><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/">Student Rankings</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">KMA Wack Wack</a><a href="/affiliates/">Affiliated Gyms</a></div>
     <a href="/start/" class="kma-btn">Start training</a>
     <button class="kma-menu-btn" id="menu-toggle" aria-label="Open menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -75,10 +89,11 @@
   <button class="kma-menu-btn" id="menu-close" aria-label="Close menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg></button>
   <a class="m" href="/schedule/">Schedule</a>
   <a class="m" href="/rates/">Rates</a>
-  <a class="m" href="/ranks/">Ranks</a>
+  <a class="m" href="/ranks/">Student Rankings</a>
   <a class="m" href="/about/">About</a>
   <a class="m" href="/contact/">Contact</a>
-  <a class="m" href="/locations/wack-wack/">Wack Wack</a>
+  <a class="m" href="/locations/wack-wack/">KMA Wack Wack</a>
+  <a class="m" href="/affiliates/">Affiliated Gyms</a>
   <a href="/start/" class="kma-btn">Start training</a>
 </div>
 
@@ -89,7 +104,7 @@
   <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
     <p class="text-gold font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Team Fabricio Philippines</p>
     <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-cream mb-4">Roster Search</h1>
-    <p class="text-cream/60 text-base max-w-xl mx-auto">Look up any athlete to see their current rank and promotion history.</p>
+    <p class="text-cream/60 text-base max-w-xl mx-auto">Browse adult ranks by belt, or search by name to view promotion history.</p>
   </div>
 </section>
 
@@ -106,6 +121,14 @@
         class="w-full pl-12 pr-4 py-4 bg-surface border border-warm-light rounded-lg font-display text-lg text-warm-dark placeholder:text-warm-gray-light focus:outline-none focus:border-terracotta transition-colors"
       />
     </div>
+<div class="rank-filter" id="rank-filters" role="group" aria-label="Filter by belt">
+<button type="button" data-belt="all" aria-pressed="true">All belts</button>
+<button type="button" data-belt="black" aria-pressed="false"><i class="filter-swatch black"></i>Black</button>
+<button type="button" data-belt="brown" aria-pressed="false"><i class="filter-swatch brown"></i>Brown</button>
+<button type="button" data-belt="purple" aria-pressed="false"><i class="filter-swatch purple"></i>Purple</button>
+<button type="button" data-belt="blue" aria-pressed="false"><i class="filter-swatch blue"></i>Blue</button>
+<button type="button" data-belt="white" aria-pressed="false"><i class="filter-swatch white"></i>White</button>
+<a class="rank-junior-link" href="/ranks/juniors/">Junior ranks →</a></div><p class="rank-order-note">Highest rank first • earliest recorded promotion date within each rank</p>
     <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
       <p id="count" class="text-sm text-warm-gray">Loading…</p>
       <label id="inactive-toggle" class="inline-flex items-center gap-2.5 cursor-pointer select-none hidden">
@@ -119,7 +142,7 @@
 
 <section class="py-12 bg-ink">
   <div class="max-w-3xl mx-auto px-5 sm:px-8 lg:px-12">
-    <div id="results" class="space-y-3"></div>
+    <div id="results" class="space-y-3"></div><button type="button" id="rank-load-more" hidden>Show more results</button>
     <div id="empty" class="hidden text-center py-16 text-warm-gray">
       <p class="font-display text-lg">No matches.</p>
       <p class="text-sm mt-2">Try a shorter or different spelling.</p>
@@ -171,6 +194,16 @@
   let athletes = [];
   let activeCount = 0, inactiveCount = 0;
   let expanded = new Set();
+  let selectedBelt = 'all', limit = 50;
+  const more = document.getElementById('rank-load-more');
+  const beltButtons = [...document.querySelectorAll('#rank-filters button')];
+  const beltLabel = {black:'Black Belt',brown:'Brown Belt',purple:'Purple Belt',blue:'Blue Belt',white:'White Belt',other:'Other recorded ranks'};
+  const beltOrder = {black:5,brown:4,purple:3,blue:2,white:1};
+  const stableDates = (v) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return '';
+    const d = new Date(v+'T00:00:00Z');
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === v && d <= new Date() ? v : '';
+  };
 
   // "Inactive" = still a white belt whose most recent promotion is 2+ years
   // old (a rolling window, so it stays accurate over time). Status column in
@@ -192,7 +225,7 @@
 
   const beltClass = (rank) => {
     if (!rank) return '';
-    const w = rank.toLowerCase();
+    const w = rank.toLowerCase().trim().replace(/^whiet|^whire/,'white');
     if (w.startsWith('black')) return 'black';
     if (w.startsWith('brown')) return 'brown';
     if (w.startsWith('purple')) return 'purple';
@@ -202,7 +235,7 @@
   };
 
   const stripeCount = (rank) => {
-    const m = rank.match(/([1-6])(st|nd|rd|th)\s+(stripe|degree)/i);
+    const m = rank.match(/([1-6])(?:st|nd|rd|td|th)\s+(stripe|degree)/i);
     return m ? parseInt(m[1], 10) : 0;
   };
 
@@ -215,7 +248,7 @@
   };
 
   const formatDate = (iso) => {
-    if (!iso) return '';
+    if (!stableDates(iso)) return '';
     const [y, m, d] = iso.split('-');
     const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     if (d === '01') return `${months[+m - 1]} ${y}`;
@@ -225,6 +258,7 @@
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
   const render = (list, searching) => {
+    more.hidden = list.length <= limit;
     if (list.length === 0) {
       results.innerHTML = '';
       empty.classList.remove('hidden');
@@ -232,8 +266,8 @@
       return;
     }
     empty.classList.add('hidden');
-    const showing = Math.min(list.length, 50);
-    if (searching) {
+    const showing = Math.min(list.length, limit);
+    if (searching || selectedBelt !== 'all') {
       count.textContent = `${list.length} match${list.length === 1 ? '' : 'es'}${list.length > showing ? ` (showing top ${showing})` : ''}`;
     } else if (showInactive.checked) {
       count.textContent = `${athletes.length} athletes`;
@@ -242,7 +276,10 @@
         + (inactiveCount ? ` · ${inactiveCount} inactive hidden` : '');
     }
     const html = list.slice(0, showing).map((a, i) => {
-      const isOpen = expanded.has(a.name);
+      const cls = beltClass(a.currentRank) || 'other';
+      const groupHeading = i === 0 || cls !== (beltClass(list[i-1].currentRank) || 'other')
+        ? '<h2 class="rank-group-title"><i class="filter-swatch '+cls+'"></i>'+beltLabel[cls]+'</h2>' : '';
+      const isOpen = expanded.has(a._id);
       const timeline = a.timeline.map(t => `
         <li class="flex items-center gap-3 text-sm py-1.5">
           ${beltSwatch(t.rank)}
@@ -251,15 +288,15 @@
         </li>
       `).join('');
       return `
-        <article data-name="${escapeHtml(a.name)}" class="bg-surface rounded-lg border border-warm-light overflow-hidden transition-all duration-200 ${isOpen ? 'shadow-md' : 'hover:shadow-sm'}">
+        ${groupHeading}<article data-name="${escapeHtml(a._id)}" class="bg-surface rounded-lg border border-warm-light overflow-hidden transition-all duration-200 ${isOpen ? 'shadow-md' : 'hover:shadow-sm'}">
           <button type="button" class="w-full p-4 flex items-center gap-4 text-left">
             ${beltSwatch(a.currentRank)}
             <div class="flex-1 min-w-0">
               <h3 class="font-display font-bold text-warm-dark truncate">${escapeHtml(a.name)}</h3>
-              <p class="text-sm text-warm-gray truncate">${escapeHtml(a.currentRank)}${a.location ? ` · ${escapeHtml(a.location)}` : ''}</p>
+              <p class="text-sm text-warm-gray truncate">${escapeHtml(a.currentRank)}</p>
             </div>
             ${a._inactive ? '<span class="shrink-0 text-[10px] uppercase tracking-wider text-warm-gray-light border border-warm-light rounded px-1.5 py-0.5" title="White belt, no promotion in 2+ years">Inactive</span>' : ''}
-            <span class="text-xs text-warm-gray-light tabular-nums shrink-0">${formatDate(a.currentRankDate)}</span>
+            <span class="rank-date text-warm-gray tabular-nums shrink-0">${formatDate(a.currentRankDate) || "Date not recorded"}</span>
             <svg class="w-4 h-4 text-warm-gray-light transition-transform ${isOpen ? 'rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </button>
           ${isOpen ? `
@@ -294,20 +331,36 @@
     // While searching, everyone is reachable (search finds all). When browsing,
     // inactive members are hidden unless the toggle is on.
     const list = athletes.filter(a => {
+      if (selectedBelt !== 'all' && beltClass(a.currentRank) !== selectedBelt) return false;
       if (searching) return terms.every(t => normalize(a.name).includes(t));
       return showInactive.checked || !a._inactive;
+    });
+    list.sort((a,b) => {
+      const beltDiff = (beltOrder[beltClass(b.currentRank)] || 0) - (beltOrder[beltClass(a.currentRank)] || 0);
+      if (beltDiff) return beltDiff;
+      const stripeDiff = stripeCount(b.currentRank) - stripeCount(a.currentRank);
+      if (stripeDiff) return stripeDiff;
+      const ad = stableDates(a.currentRankDate), bd = stableDates(b.currentRankDate);
+      if (ad !== bd) return !ad ? 1 : !bd ? -1 : ad.localeCompare(bd);
+      return normalize(a.name).localeCompare(normalize(b.name)) || a._id-b._id;
     });
     render(list, searching);
   };
 
-  q.addEventListener('input', filter);
-  showInactive.addEventListener('change', filter);
+  q.addEventListener('input', () => {limit=50;filter()});
+  showInactive.addEventListener('change', () => {limit=50;filter()});
+  beltButtons.forEach(button => button.addEventListener('click', () => {
+    selectedBelt=button.dataset.belt; limit=50; expanded.clear();
+    beltButtons.forEach(b => b.setAttribute('aria-pressed', String(b===button)));
+    filter();
+  }));
+  more.addEventListener('click', () => {limit+=50;filter()});
 
   fetch('/data/athletes.json')
     .then(r => r.json())
     .then(data => {
       athletes = data;
-      athletes.forEach(a => { a._inactive = isInactive(a); });
+      athletes.forEach((a,i) => { a._id=String(i); a._inactive = isInactive(a); });
       inactiveCount = athletes.filter(a => a._inactive).length;
       activeCount = athletes.length - inactiveCount;
       if (inactiveCount) {
