@@ -37,7 +37,7 @@ jobs:
           for path in pathlib.Path('.').rglob('*.html'):
               original = path.read_text()
               def replace_logo(match):
-                  footer = match.group(0)
+                  footer = match.group(0).replace("Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. ", "").replace("Martial arts, fitness and wellness for kids, teens and adults in Makati and Mandaluyong. ", "")
                   footer = footer.replace('<a href="/" class="logo" aria-label="KMA Fitness Academy home"></a>', logo)
                   footer = footer.replace('<a href="/" class="kma-logo">KMA<span>.</span></a>', logo)
                   return footer
@@ -46,7 +46,7 @@ jobs:
                   path.write_text(updated)
           PYTHON
           JS_VERSION="$(sha256sum js/site.js | cut -c1-12)"
-          find . -name '*.html' -type f -exec sed -i "s|src=\"/js/site.js\"|src=\"/js/site.js?v=$JS_VERSION\"|g" {} +
+          find . -name '*.html' -type f -exec sed -Ei "s|src=\"/js/site[.]js([?]v=[^\"]+)?\"|src=\"/js/site.js?v=$JS_VERSION\"|g" {} +
 
       - name: Remove files that are not part of the website
         run: |
