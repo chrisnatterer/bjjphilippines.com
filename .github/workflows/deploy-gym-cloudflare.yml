@@ -31,6 +31,20 @@ jobs:
       - name: Apply shared footer branding and version navigation
         run: |
           find . -name '*.html' -type f -exec sed -i 's/Part of the international Team Fabricio BJJ family\./Part of the Fabricio International Team (FIT) family./g' {} +
+          python3 - <<'PYTHON'
+          import pathlib, re
+          logo = '<a href="/" aria-label="KMA Fitness Academy home" style="display:block;width:min(225px,100%);margin:0 0 12px"><img src="/images/fit-logo.jpeg" alt="Fabricio International Team (FIT) – BJJ FIT Association" style="display:block;width:100%;height:auto"></a>'
+          for path in pathlib.Path('.').rglob('*.html'):
+              original = path.read_text()
+              def replace_logo(match):
+                  footer = match.group(0)
+                  footer = footer.replace('<a href="/" class="logo" aria-label="KMA Fitness Academy home"></a>', logo)
+                  footer = footer.replace('<a href="/" class="kma-logo">KMA<span>.</span></a>', logo)
+                  return footer
+              updated = re.sub(r'<footer\b[^>]*>.*?</footer>', replace_logo, original, flags=re.S|re.I)
+              if updated != original:
+                  path.write_text(updated)
+          PYTHON
           JS_VERSION="$(sha256sum js/site.js | cut -c1-12)"
           find . -name '*.html' -type f -exec sed -i "s|src=\"/js/site.js\"|src=\"/js/site.js?v=$JS_VERSION\"|g" {} +
 
