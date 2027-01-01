@@ -249,11 +249,11 @@ footer .logo{border:6px solid white;width:min(310px,100%)}
 #mobile-menu{overflow:auto;padding:60px 24px 34px;justify-content:safe center}
 #mobile-menu a.m{font-size:clamp(23px,6.3vw,36px);line-height:1.45}
 #mobile-menu .btn{margin-top:12px}
-.hero-bg img{filter:blur(2.7px);transform:scale(1.012)}
+.hero-bg img{filter:none;transform:none}
 .hero-bg:has(img[src$="openmat-christmas-2025.JPG"]){overflow:hidden}
 .hero-bg img[src$="openmat-christmas-2025.JPG"]{filter:none;transform:none}
 .hero-bg img[src*="/images/programs/"]{filter:none;transform:none}
-.strip img,.closer img{filter:blur(3px)}
+.strip img,.closer img{filter:none}
 .card .ph img,.card:hover .ph img{filter:none}
 #gyms,#programs,#schedule{scroll-margin-top:88px}
 #gyms li{break-inside:avoid;padding:0}
@@ -380,6 +380,173 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
 }
 </style>
 <style id="kma-discipline-photo-preview">.discipline-photo-pending{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#efefeb;color:#252728;padding:18px;gap:12px}.discipline-photo-pending strong{font-size:clamp(18px,2vw,30px)}.discipline-photo-pending span{font-size:14px;color:#5c6063}</style>
+<style id="kma-photo-clarity">
+/* Keep all approved original photography sharp and reduce homepage coach cards. */
+.hero-bg img,.strip img,.closer img,.card .ph img,.coach .ph img,.coach:hover .ph img{filter:none}
+#team .team{max-width:920px;margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+#team .coach .ph{aspect-ratio:1/1;border-radius:10px}
+#team .coach .ph img{object-fit:cover;object-position:center 40%}
+#team .coach h3{font-size:20px;margin-top:10px;line-height:1.15}
+#team .coach .label{font-size:12px;line-height:1.35;margin-top:4px;letter-spacing:.055em}
+#team .coach .ph h3{font-size:24px!important}
+@media(max-width:760px){#team .team{grid-template-columns:repeat(2,minmax(0,1fr));max-width:510px;gap:20px 16px}}
+@media(max-width:430px){#team .team{gap:18px 12px}#team .coach h3{font-size:18px}#team .coach .label{font-size:11px}#team .coach .ph h3{font-size:20px!important}}
+</style>
+<style id="kma-ranking-affiliate-polish">
+.student-ranking-shortcut,#team .compact-affiliates{max-width:920px;margin:30px auto 0;padding:20px 22px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text)}
+.student-ranking-shortcut,.affiliates-row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.student-ranking-shortcut h3,.compact-affiliates h3{font-size:21px;line-height:1.12;margin:0 0 6px}
+.student-ranking-shortcut p,.compact-affiliates p{font-size:15px;line-height:1.45;margin:0;color:var(--muted)}
+.rank-shortcut-links{display:flex;gap:10px;flex-wrap:wrap}
+.rank-shortcut-links .btn{font-size:13px;padding:11px 17px}
+#team .compact-affiliates{margin-top:15px;padding-block:14px}
+.affiliate-directory-link{font-weight:700;font-size:14px;color:var(--accent-hi)}
+#gyms .affiliate-expand{margin-top:9px;padding:5px 0 0;border:0}
+#gyms .affiliate-expand>summary{font:600 14px var(--body);color:var(--muted);padding:4px 0}
+#gyms .affiliate-regions{padding-top:8px}
+#gyms .affiliate-regions details{padding:10px 0;border-color:var(--line)}
+#gyms .affiliate-regions summary{font-size:16px}
+#gyms .affiliate-regions ul{color:var(--text);padding-block:8px}
+#gyms .affiliate-regions a.gym-link{color:var(--text);font-size:14px}
+@media(max-width:600px){.student-ranking-shortcut,#team .compact-affiliates{padding:15px}.rank-shortcut-links{width:100%}.rank-shortcut-links .btn{flex:1;text-align:center;font-size:12px;padding:10px}}
+</style>
+<style id="kma-compact-homepage-spacing">
+/* Shorter, consistent section rhythm, while leaving timetable rows and all links intact. */
+body>section{padding-block:clamp(36px,4.2vw,64px)}
+body>#programs{padding-top:clamp(40px,4.2vw,64px)!important}
+body.disciplines>#programs{padding-top:118px!important}
+body>section>.wrap{max-width:1220px}
+body>section h2{font-size:clamp(34px,3.8vw,57px);line-height:1.02;letter-spacing:-.045em}
+body>section .head-row{gap:18px;padding-bottom:17px;margin-bottom:24px;align-items:end}
+body>section .head-row h2:before,#beginners h2:before{margin-bottom:12px}
+#beginners .split{gap:36px}
+#beginners .steps li{padding:10px 0}
+.training-grid{gap:14px}
+.training-feature{padding:23px;border-radius:10px}
+.training-feature h3{font-size:clamp(21px,2.1vw,28px)}
+.training-feature p{margin-top:10px}
+.training-list{margin:16px 0;gap:6px}
+.training-list li{padding:6px 0}
+.training-actions{margin-top:18px}
+#programs .grid3{gap:18px}
+#programs .card .ph{aspect-ratio:3/2;border-radius:10px}
+#programs .card .meta{padding-top:10px}
+#programs .card .meta h3{font-size:clamp(19px,1.65vw,26px)}
+#programs .card .meta p{margin-top:5px}
+body>.statement .cols{gap:24px;margin-top:24px}
+body>.statement .stats{margin-top:28px}
+body>.strip img{height:clamp(160px,20vw,260px)}
+#schedule .head-row{margin-bottom:14px}
+#schedule .kma-week-day{padding:8px 12px}
+#pricing .flexi-offer{margin-bottom:16px;padding:18px}
+#pricing .price{padding:24px 22px}
+#pricing .prices{gap:16px}
+#team .student-ranking-shortcut{margin-top:22px;padding:16px 18px}
+#team .compact-affiliates{margin-top:10px;padding:12px 18px}
+body>.closer{padding:clamp(52px,6vw,88px) 0}
+body>.closer h2{font-size:clamp(40px,5.5vw,78px);line-height:1.02}
+body>.closer .ctas{margin-top:24px}
+.hero-ranks-link{display:inline-block;color:#fff;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:14px}
+@media(min-width:1051px){
+ .hero.team-slide{min-height:530px;padding:125px 0 65px}
+ .hero.team-slide h1{font-size:clamp(33px,3.6vw,64px);line-height:.97;white-space:nowrap}
+ .hero.team-slide .label{margin-bottom:15px}
+ .hero.team-slide p.lead{margin:18px 0 20px}
+}
+@media(max-width:960px){body>section .head-row{align-items:start;gap:10px}.training-feature{padding:19px}.hero.team-slide{padding-bottom:55px}.hero.team-slide .wrap{padding-inline:18px}}
+@media(max-width:600px){
+ body>section{padding-block:32px}body>#programs{padding-top:35px!important}body.disciplines>#programs{padding-top:105px!important}
+ body>section>.wrap{padding-inline:16px}body>section .head-row{margin-bottom:18px;padding-bottom:12px}.training-feature{padding:18px}
+ #team .student-ranking-shortcut,#team .compact-affiliates{padding:13px;margin-top:14px}
+ .hero.team-slide .wrap h1{font-size:clamp(31px,8.55vw,52px)}.hero.team-slide .hero-bg{margin-bottom:17px}
+ .hero.team-slide p.lead{margin:15px 0 18px}
+ .hero-ranks-link{font-size:14px;margin-top:12px}
+}
+</style>
+<style id="kma-compact-discipline-grid">
+#programs .grid3{max-width:1080px;margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#programs .card .ph{aspect-ratio:16/10;border-radius:8px}
+#programs .card .meta .top{gap:6px}
+#programs .card .meta h3{font-size:clamp(17px,1.45vw,23px);line-height:1.2}
+#programs .card .meta p{font-size:15px;line-height:1.4}
+#programs .card .ph img{filter:none}
+@media(max-width:1000px){#programs .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(max-width:720px){#programs .grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#programs .card .meta p{font-size:14px}}
+@media(max-width:410px){#programs .grid3{grid-template-columns:minmax(0,1fr);max-width:320px}#programs .card .ph{aspect-ratio:16/9}}
+</style>
+<style id="kma-small-coach-portraits">
+#team .team{max-width:780px;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 15px}
+#team .coach .ph{max-width:155px;aspect-ratio:1/1;border-radius:8px}
+#team .coach h3{font-size:18px;margin-top:8px}
+#team .coach .label{font-size:12px;line-height:1.3;margin-top:3px}
+#team .coach .ph h3{font-size:21px!important}
+@media(max-width:760px){#team .team{max-width:460px;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 14px}#team .coach .ph{max-width:min(155px,100%)}}
+</style>
+<style id="kma-uniform-layout">
+:root{--kma-content-width:1100px;--kma-card-gap:18px;--kma-corner:10px}
+body>section>.wrap,footer>.wrap{max-width:var(--kma-content-width);padding-inline:22px}
+body>section:not(.closer){padding-block:48px}
+body>#programs{padding-top:48px!important}
+body.disciplines>#programs{padding-top:118px!important}
+body>section h2{font-size:clamp(32px,3.5vw,50px);line-height:1.03}
+body>section .head-row{gap:14px;margin-bottom:22px;padding-bottom:14px}
+body>section .head-row h2:before,#beginners h2:before{margin-bottom:10px}
+#training-options .training-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--kma-card-gap);grid-auto-rows:1fr}
+#training-options .training-feature{grid-row:auto;display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:var(--kma-corner);min-height:0}
+#training-options .training-feature:first-child{border-top:3px solid var(--accent)}
+#training-options .training-feature h3{font-size:21px;line-height:1.16}
+#training-options .training-feature p{font-size:16px;line-height:1.45;margin-top:8px}
+#training-options .training-programme-details{margin-top:10px}
+#training-options .training-programme-details summary{font-size:14px;font-weight:700;color:var(--accent-hi);cursor:pointer}
+#training-options .training-list{margin:6px 0}
+#programs .grid3{max-width:none;gap:var(--kma-card-gap)}
+#programs .card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--kma-corner);background:var(--bg2);overflow:hidden;height:100%}
+#programs .card .ph{aspect-ratio:16/10;border-radius:0}
+#programs .card .meta{padding:13px 13px 15px;flex:1}
+#programs .card .meta h3{font-size:18px;line-height:1.18}
+#programs .card .meta p{font-size:14px;line-height:1.42}
+body>.strip{max-width:var(--kma-content-width);margin:0 auto;padding:0 22px 16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--kma-card-gap)}
+body>.strip img{width:100%;aspect-ratio:16/10;height:auto;border-radius:var(--kma-corner);grid-column:auto!important}
+body>.statement .stat{padding-top:16px}
+body>.statement .stat b{font-size:40px}
+body>.statement .stats{margin-top:24px}
+#home-timetable{padding:14px 16px;border:1px solid #ccd0d2;background:#fff;border-radius:var(--kma-corner)}
+#home-timetable>summary{font-size:17px;font-weight:700;cursor:pointer;color:#222}
+#home-timetable[open]>summary{margin-bottom:16px}
+#schedule .schedule-tabs{padding-bottom:10px;margin-bottom:12px}
+#schedule .schedule-heading{margin-bottom:12px}
+#schedule .schedule-heading .btn-line{border-color:#a2a5a7;color:#222}
+#team .team{max-width:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--kma-card-gap)}
+#team .coach{padding:13px;border:1px solid var(--line);background:var(--bg2);border-radius:var(--kma-corner);min-width:0}
+#team .coach .ph{margin:0 auto;width:100%;max-width:155px;border-radius:8px;aspect-ratio:1/1}
+#team .coach h3,#team .coach .label{text-align:center}
+#team .coach .ph h3{text-align:left}
+#team .student-ranking-shortcut,#team .compact-affiliates{max-width:none}
+#pricing .price{border-radius:var(--kma-corner);padding:20px}
+#pricing .price b{font-size:40px;margin:12px 0 5px}
+#pricing .price b sup{font-size:18px;vertical-align:12px}
+#pricing .how{margin-top:26px;padding-top:18px;gap:15px}
+#visit .visit{border-radius:var(--kma-corner)}
+#visit .visit .info{padding:24px}
+#visit .visit dl{margin:17px 0 20px}
+#visit .visit dt{margin-top:12px}
+#visit .visit iframe{min-height:320px}
+body>.closer{max-width:calc(var(--kma-content-width) - 44px);margin:18px auto 28px;border-radius:var(--kma-corner);padding:46px 12px}
+body>.closer h2{font-size:clamp(36px,4.4vw,62px);line-height:1.05}
+footer{padding-block:32px 24px}
+@media(max-width:1000px){body>section:not(.closer){padding-block:38px}body>#programs{padding-top:40px!important}body>.strip{gap:12px}#team .team{gap:12px}}
+@media(max-width:760px){#training-options .training-grid{grid-template-columns:1fr;grid-auto-rows:auto}#team .team{grid-template-columns:repeat(2,minmax(0,1fr));max-width:500px}body>.strip{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:16px;gap:8px}body>section>.wrap,footer>.wrap{padding-inline:16px}body>section:not(.closer){padding-block:30px}body>#programs{padding-top:32px!important}body.disciplines>#programs{padding-top:104px!important}#team .coach{padding:10px}#pricing .how{grid-template-columns:repeat(2,minmax(0,1fr))}body>.closer{margin:10px 16px 22px;padding:34px 12px}#visit .visit iframe{min-height:260px}}
+@media(max-width:410px){body>.strip{grid-template-columns:1fr;max-width:320px}body>.strip img{width:100%;height:auto}#team .coach .label{font-size:11px}}
+</style>
+<style>/* Final navigation: preserve all links with KMA Wack Wack followed by Affiliated Gyms. */
+@media(min-width:1211px) and (max-width:1500px){
+ nav .wrap{padding-inline:3vw;gap:12px}
+ nav .logo img{width:210px}
+ nav .links{gap:10px}
+ nav .links a{font-size:14px;letter-spacing:.025em}
+ nav .btn{font-size:12px;padding-inline:16px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
 
@@ -387,7 +554,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
   <div class="wrap">
     <a href="/" class="logo" aria-label="KMA Fitness Academy home"></a>
     <div class="links">
-      <a href="#programs">Programmes</a><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/">Ranks</a><a href="/about/">About</a><a href="#gyms">Affiliated Gyms</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">Wack Wack</a>
+      <a href="#programs">Programmes</a><a href="/schedule/">Schedule</a><a href="/rates/">Rates</a><a href="/ranks/">Student Rankings</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/locations/wack-wack/">KMA Wack Wack</a><a href="/affiliates/">Affiliated Gyms</a>
     </div>
     <a href="/start/" class="btn btn-red">Start training</a>
     <button class="menu-btn" id="menu-toggle" aria-label="Open menu"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -398,10 +565,11 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
   <button class="menu-btn" id="menu-close" aria-label="Close menu" style="display:block"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg></button>
   <a class="m" href="#programs">Programmes</a><a class="m" href="/schedule/">Schedule</a>
   <a class="m" href="/rates/">Rates</a>
-  <a class="m" href="/ranks/">Ranks</a>
-  <a class="m" href="/about/">About</a><a class="m" href="#gyms">Affiliated Gyms</a>
+  <a class="m" href="/ranks/">Student Rankings</a>
+  <a class="m" href="/about/">About</a>
   <a class="m" href="/contact/">Contact</a>
-  <a class="m" href="/locations/wack-wack/">Wack Wack</a>
+  <a class="m" href="/locations/wack-wack/">KMA Wack Wack</a>
+  <a class="m" href="/affiliates/">Affiliated Gyms</a>
   <a href="/start/" class="btn btn-red">Start training</a>
 </div>
 
@@ -416,6 +584,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
       <a href="/start/" class="btn btn-red">Start training</a>
       <a href="#schedule" class="btn btn-line">View schedule &nbsp;&rsaquo;&rsaquo;&rsaquo;</a>
     </div>
+    <a href="/ranks/" class="hero-ranks-link">Student rankings ›</a>
   </div>
   <div class="picker"><span aria-live="polite">01 / 03 · Team KMA</span><button aria-label="Previous photo">←</button><button aria-label="Next photo">→</button></div>
 </header>
@@ -434,7 +603,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
     <div>
       <h2>All ages.<br>All levels.<br><span class="red">Welcome.</span></h2>
       <p>All our programmes welcome beginners, regardless of age, fitness level or experience. Our coaches provide guidance and support to help you develop your skills, build confidence and progress at your own pace.</p>
-      <a href="/start/" class="btn btn-red">Book a first class</a>
+      <a href="/start/" class="btn btn-red">Start training</a>
     </div>
     <ol class="steps">
       <li><span class="num">01</span>You don't need any experience.</li>
@@ -448,14 +617,14 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
 <!-- TRAINING OPTIONS -->
 <section id="training-options" class="rule" aria-labelledby="training-heading">
   <div class="wrap">
-    <div class="head-row"><h2 id="training-heading">Training<br><span class="red">for everyone.</span></h2></div>
+    <div class="head-row"><h2 id="training-heading">Training <span class="red">for everyone.</span></h2></div>
     <div class="training-grid">
       <article id="kids-teens" class="training-feature">
         <h3>Kids &amp; Teens Martial Arts</h3>
         <p class="training-subtitle">Experienced Coaches. Positive Development.</p>
         <p>Our experienced instructors help children and teenagers develop confidence, discipline, coordination, respect, physical fitness and practical self-defence skills in a safe, structured and supportive environment.</p>
         <p>From complete beginners to young competitive athletes, our coaches help every child develop their skills at their own pace.</p>
-        <ul class="training-list"><li>Brazilian Jiu-Jitsu</li><li>Judo</li><li>Taekwondo</li><li>Karate / Fighting System</li><li>Muay Thai / Boxing</li><li>MMA (Mixed Martial Arts)</li><li>Self-Defence</li></ul>
+        <details class="training-programme-details"><summary>View kids &amp; teens programmes</summary><ul class="training-list"><li>Brazilian Jiu-Jitsu</li><li>Judo</li><li>Taekwondo</li><li>Karate / Fighting System</li><li>Muay Thai / Boxing</li><li>MMA (Mixed Martial Arts)</li><li>Self-Defence</li></ul></details>
         <p>Group classes and private lessons are available, depending on the programme.</p>
       </article>
       <article class="training-feature"><h3>Adult Martial Arts &amp; Fitness</h3><p class="training-subtitle">Your Training. Your Goals. Our Support.</p><p>Whether you want to improve your fitness, manage stress, learn self-defence, develop new skills or prepare for competition, our experienced coaches will support you throughout your training. All fitness and experience levels are welcome.</p></article>
@@ -468,7 +637,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
 <!-- PROGRAMS -->
 <section id="programs" style="padding-top:0">
   <div class="wrap">
-    <div class="head-row"><h2><span class="normalTitle">Pick your<br>discipline</span><span class="pageTitle">FITNESS.<br><span class="red">WELLNESS.</span><br>MARTIAL ARTS.</span></h2><span class="label">Martial arts, fitness &amp; wellness</span></div>
+    <div class="head-row"><h2><span class="normalTitle">Pick your discipline</span><span class="pageTitle">FITNESS.<br><span class="red">WELLNESS.</span><br>MARTIAL ARTS.</span></h2><span class="label">Martial arts, fitness &amp; wellness</span></div>
     <div class="grid3">
       <a class="card" href="/programs/bjj/"><div class="ph"><img src="/images/programs/kma-bjj-class.jpg" alt="Brazilian Jiu Jitsu"></div><div class="meta"><div class="top"><span class="num">01</span><h3>Brazilian Jiu Jitsu</h3></div><p>Gi and No-Gi, noon and evening, beginners to black belts. Our core since day one.</p></div></a>
       <a class="card" href="/programs/muay-thai/"><div class="ph"><img src="/images/programs/kma-muay-thai-class.jpg" alt="Muay Thai"></div><div class="meta"><div class="top"><span class="num">02</span><h3>Muay Thai</h3></div><p>Striking, clinch and conditioning. One-on-one sessions daily; weekdays until 9pm.</p></div></a>
@@ -506,8 +675,9 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
 <!-- SCHEDULE -->
 <section id="schedule">
   <div class="wrap">
-    <div class="head-row">
-      <h2>On the mat this week</h2>
+    <div class="head-row schedule-heading"><h2>On the mat this week</h2><a href="/schedule/" class="btn btn-line">Full class schedules ›</a></div>
+    <details id="home-timetable" class="homepage-timetable"><summary>View Makati weekly timetable</summary>
+    <div class="head-row schedule-tabs">
       <div class="tabs" role="tablist" aria-label="Schedule type"><button type="button" role="tab" data-home-tab="all" aria-selected="true">All classes</button><button type="button" role="tab" data-home-tab="grappling" aria-selected="false">BJJ &amp; Judo</button><button type="button" role="tab" data-home-tab="striking" aria-selected="false">Striking &amp; Taekwondo</button><button type="button" role="tab" data-home-tab="wellness" aria-selected="false">Yoga &amp; Mobility</button></div>
     </div>
     <p style="font-size:17px;color:#4b5156;margin:0 0 12px;font-weight:600">Makati weekly timetable</p>
@@ -538,6 +708,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
 <section class="kma-week-day" aria-label="Wednesday"><h3>Wednesday</h3><div><p class="kma-week-category">Group classes</p><div class="kma-week-classes"><div class="kma-week-entry" data-discipline="yoga"><span class="kma-week-name">Yoga &amp; Mobility</span><span class="kma-week-time">12:00–13:00</span><span class="kma-week-coach">Dax Tria</span></div></div></div><div class="kma-week-private-wrapper"><p class="kma-week-category">Private lessons &amp; appointments</p><div class="kma-week-classes kma-week-private"><span class="kma-week-empty">&mdash;</span></div></div></section>
 <section class="kma-week-day" aria-label="Friday"><h3>Friday</h3><div><p class="kma-week-category">Group classes</p><div class="kma-week-classes"><div class="kma-week-entry" data-discipline="yoga"><span class="kma-week-name">Yoga &amp; Mobility</span><span class="kma-week-time">12:00–13:00</span><span class="kma-week-coach">Dax Tria</span></div></div></div><div class="kma-week-private-wrapper"><p class="kma-week-category">Private lessons &amp; appointments</p><div class="kma-week-classes kma-week-private"><span class="kma-week-empty">&mdash;</span></div></div></section></div></div>
     <!-- HOME:SCHEDULE:END -->
+    </details>
     <p style="margin-top:16px"><a href="/schedule/" class="btn btn-line">Full timetable incl. Wack Wack &nbsp;&rsaquo;&rsaquo;&rsaquo;</a></p>
   </div>
 </section>
@@ -556,25 +727,10 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
       <a class="coach" href="/coaches/mariane-mariano/"><div class="ph"><img src="/images/mariane-mariano.webp" alt=""></div><h3>Mariane</h3><span class="label">Coach</span></a>
       <a class="coach" href="/about/"><div class="ph" style="display:flex;align-items:end;padding:22px"><h3 style="font-size:34px;line-height:.9">Meet<br>the whole<br><span class="red">team &rsaquo;</span></h3></div></a>
     </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="head-row"><h2>Simple<br>pricing.</h2><span class="label" style="max-width:340px;letter-spacing:.08em;text-transform:none;font-family:var(--body);font-weight:400;font-size:16px">One sign-up covers every program at KMA. Pick a pack or go monthly &mdash; <a href="/rates/" style="color:var(--accent-hi)">all rates &rsaquo;</a></span></div>
-    <!-- Generated by scripts/build_rates.py from data/rates.json -->
-    <div class="flexi-offer"><div><h3>Introductory Flexi Pass &mdash; ₱2,000</h3><p>Buy 4 sessions, get 5 across BJJ, Muay Thai and Boxing. No membership required.</p></div><a href="/start/" class="btn btn-red">Get started</a></div>
-    <!-- HOME:RATES:START -->
-<div class="prices"><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>2,000</b><span class="label" style="color:var(--text)">4-Session Pack</span><p>4 classes across BJJ, Judo, Muay Thai or Boxing. Expires 30 days from purchase.</p><a href="/start/" class="btn btn-line">Sign up</a></div><div class="price pop"><span class="flag label">Most popular</span><span class="label">BJJ</span><b><sup>₱</sup>3,600</b><span class="label" style="color:var(--text)">Makati Adults Monthly BJJ</span><p>Unlimited group BJJ classes all month at Makati.</p><a href="/start/" class="btn btn-red">Sign up</a></div><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>3,000</b><span class="label" style="color:var(--text)">Kids U14</span><p>8 youth BJJ sessions for under-14s.</p><a href="/start/" class="btn btn-line">Sign up</a></div></div><div class="how"><div><span class="num">01 — Message us</span><p>Text 0917 824 2420 or drop by the front desk.</p></div><div><span class="num">02 — Sign up once</span><p>₱1,950 registration, covers every program.</p></div><div><span class="num">03 — Show up</span><p>Wear sportswear. Arrive 10 minutes early.</p></div><div><span class="num">04 — Roll</span><p>Your coach takes it from there.</p></div></div>
-    <!-- HOME:RATES:END -->
-  </div>
-</section>
-
-<!-- VISIT -->
-<section id="gyms"><div class="wrap">
-  <div class="head-row"><h2>Affiliated Gyms</h2><a class="label" href="/affiliates/">Full directory &amp; contact details →</a></div>
-  <details open><summary>Metro Manila</summary><ul>
+  <div class="student-ranking-shortcut"><div><h3>Student Rankings</h3><p>Find your belt, stripe and promotion history.</p></div><div class="rank-shortcut-links"><a class="btn btn-red" href="/roster/">Search student rankings</a><a class="btn btn-line" href="/ranks/">Browse by belt</a></div></div>
+<div id="gyms" class="compact-affiliates"><div class="affiliates-row"><div><h3>Affiliated Gyms</h3><p>Part of the Team Fabricio international network.</p></div><a href="/affiliates/" class="affiliate-directory-link">View full directory ›</a></div>
+<details class="affiliate-expand"><summary>Explore our affiliated gyms</summary><div class="affiliate-regions">
+  <details><summary>Metro Manila</summary><ul>
     <li><a class="gym-link" href="/contact/" target="_blank" rel="noopener noreferrer"><span>KMA Fitness &amp; Martial Arts</span><small>Contact →</small></a></li>
     <li><a class="gym-link" href="https://www.facebook.com/share/1aJXt68B9m/" target="_blank" rel="noopener noreferrer"><span>Team Fabricio Las Piñas / Section 3 BJJ</span><small>Facebook ↗</small></a></li>
     <li><a class="gym-link" href="https://www.google.com/maps/search/?api=1&amp;query=Activate+Sports+Arena+Mandaluyong+Philippines" target="_blank" rel="noopener noreferrer"><span>Activate Sports Arena</span><small>Search Maps ↗</small></a></li>
@@ -624,7 +780,24 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
   <details><summary>International</summary><ul>
     <li><a class="gym-link" href="https://www.google.com/maps/search/?api=1&amp;query=VKF+BJJ+Academy+Pakuranga+Highway%2C+Howick%2C+Auckland%2C+New+Zealand" target="_blank" rel="noopener noreferrer"><span>VKF BJJ Academy</span><small>Search Maps ↗</small></a></li>
   </ul></details>
-</div></section>
+</div></details></div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="head-row"><h2>Simple pricing.</h2><span class="label" style="max-width:340px;letter-spacing:.08em;text-transform:none;font-family:var(--body);font-weight:400;font-size:16px">One sign-up covers every program at KMA. Pick a pack or go monthly &mdash; <a href="/rates/" style="color:var(--accent-hi)">all rates &rsaquo;</a></span></div>
+    <!-- Generated by scripts/build_rates.py from data/rates.json -->
+    <div class="flexi-offer"><div><h3>Introductory Flexi Pass &mdash; ₱2,000</h3><p>Buy 4 sessions, get 5 across BJJ, Muay Thai and Boxing. No membership required.</p></div><a href="/start/" class="btn btn-red">Get started</a></div>
+    <!-- HOME:RATES:START -->
+<div class="prices"><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>2,000</b><span class="label" style="color:var(--text)">4-Session Pack</span><p>4 classes across BJJ, Judo, Muay Thai or Boxing. Expires 30 days from purchase.</p><a href="/start/" class="btn btn-line">Sign up</a></div><div class="price pop"><span class="flag label">Most popular</span><span class="label">BJJ</span><b><sup>₱</sup>3,600</b><span class="label" style="color:var(--text)">Makati Adults Monthly BJJ</span><p>Unlimited group BJJ classes all month at Makati.</p><a href="/start/" class="btn btn-red">Sign up</a></div><div class="price"><span class="label">BJJ</span><b><sup>₱</sup>3,000</b><span class="label" style="color:var(--text)">Kids U14</span><p>8 youth BJJ sessions for under-14s.</p><a href="/start/" class="btn btn-line">Sign up</a></div></div><div class="how"><div><span class="num">01 — Message us</span><p>Text 0917 824 2420 or drop by the front desk.</p></div><div><span class="num">02 — Sign up once</span><p>₱1,950 registration, covers every program.</p></div><div><span class="num">03 — Show up</span><p>Wear sportswear. Arrive 10 minutes early.</p></div><div><span class="num">04 — Roll</span><p>Your coach takes it from there.</p></div></div>
+    <!-- HOME:RATES:END -->
+  </div>
+</section>
+
+<!-- VISIT -->
+
 <section id="visit" style="padding-top:0">
   <div class="wrap">
     <div class="visit">
@@ -715,6 +888,7 @@ footer{font-size:17px}footer h4{font-size:18px;letter-spacing:.08em}footer li{fo
     document.body.classList.toggle('disciplines', programmes);
     if (programmes) window.scrollTo({top:0,behavior:'instant'});
     if (location.hash === '#gyms') document.getElementById('gyms').scrollIntoView({behavior:'instant'});
+    if (location.hash === '#schedule') { const d=document.getElementById('home-timetable'); if (d) d.open=true; }
   }
   window.addEventListener('hashchange', displaySection);
   displaySection();
