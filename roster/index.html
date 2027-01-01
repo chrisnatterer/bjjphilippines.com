@@ -74,6 +74,13 @@
 .rank-date{white-space:nowrap;font-size:14px}
 @media(max-width:600px){.rank-filter button{font-size:13px;padding:9px 10px}.rank-group-title{font-size:20px}.rank-date{white-space:normal;font-size:12px;max-width:100px}}
 
+
+.roster-brand-row{display:grid;grid-template-columns:100px minmax(0,1fr) 116px;align-items:center;gap:15px}
+.roster-brand-logo{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#fff;border-radius:6px}
+.fit-roster-logo{object-fit:cover;object-position:center}
+.roster-brand-title{min-width:0}
+@media(max-width:600px){.roster-brand-row{grid-template-columns:52px minmax(0,1fr) 60px;gap:8px;padding-inline:14px}.roster-brand-title h1{font-size:25px!important}.roster-brand-title p{font-size:13px!important;line-height:1.25}}
+
 </style>
 </head>
 <body class="font-body text-warm-dark bg-ink">
@@ -101,10 +108,14 @@
 <div class="pt-20">
 
 <section class="relative py-20 bg-night overflow-hidden grain">
-  <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
-    <p class="text-gold font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Team Fabricio Philippines</p>
-    <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-cream mb-4">Roster Search</h1>
-    <p class="text-cream/60 text-base max-w-xl mx-auto">Browse adult ranks by belt, or search by name to view promotion history.</p>
+  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 text-center roster-brand-row">
+    <img class="roster-brand-logo" src="/images/kamphuis-fabricio-logo.jpg" alt="Kamphuis–Fabricio Jiu-Jitsu Philippines">
+    <div class="roster-brand-title">
+      <p class="text-gold font-display font-semibold text-sm uppercase tracking-[0.2em] mb-4">Team Fabricio Philippines</p>
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-cream mb-4">Roster Search</h1>
+      <p class="text-cream/60 text-base max-w-xl mx-auto">Browse adult ranks by belt, or search by name to view promotion history.</p>
+    </div>
+    <img class="roster-brand-logo fit-roster-logo" src="/images/fit-jiujitsu-logo.jpg" alt="FIT Jiu-Jitsu">
   </div>
 </section>
 
@@ -157,8 +168,8 @@
   <div class="kma-wrap">
     <div class="cols">
       <div>
-        <a href="/" class="kma-logo">KMA<span>.</span></a>
-        <p style="max-width:380px">Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. Part of the international Team Fabricio BJJ family.</p>
+        <a href="/" aria-label="KMA Fitness Academy home" style="display:block;width:min(225px,100%);margin:0 0 12px"><img src="/images/fit-logo.jpeg" alt="Fabricio International Team (FIT) – BJJ FIT Association" style="display:block;width:100%;height:auto"></a>
+        <p style="max-width:380px">Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. Part of the Fabricio International Team (FIT) family.</p>
         <p style="margin-top:16px"><a href="https://www.facebook.com/pages/KMA-Fitness-Martial-Arts/250938388275949" target="_blank" rel="noopener" class="fb">Facebook &rsaquo;</a></p>
       </div>
       <div>
@@ -376,6 +387,6 @@
 })();
 </script>
 
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v=206fa1c3c652"></script>
 </body>
 </html>
