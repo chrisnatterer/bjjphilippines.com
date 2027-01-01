@@ -170,3 +170,22 @@ main .fade-up{opacity:1!important;transform:none!important}
  #nav .kma-links a{font-size:14px;letter-spacing:.025em}
  #nav .kma-btn{font-size:12px;padding-inline:16px}
 }
+
+/* Coaches menu — a native keyboard-accessible disclosure. */
+#nav .coach-nav{position:relative;flex-shrink:0;white-space:nowrap;font-size:inherit;color:#151719}
+#nav .coach-nav summary{list-style:none;cursor:pointer;font-family:var(--label);font-weight:700;text-transform:uppercase;letter-spacing:.035em;font-size:inherit;line-height:1.2;color:#151719}
+#nav .coach-nav summary::-webkit-details-marker,#mobile-menu .coach-nav summary::-webkit-details-marker{display:none}
+#nav .coach-nav summary:hover,#nav .coach-nav[open] summary{color:#cb0000}
+#nav .coach-nav summary:focus-visible,#mobile-menu .coach-nav summary:focus-visible{outline:2px solid #cb0000;outline-offset:4px}
+#nav .coach-nav .coach-nav-panel{position:absolute;top:calc(100% + 15px);left:50%;transform:translateX(-50%);width:max-content;min-width:230px;padding:7px;background:#fff;box-shadow:0 8px 25px #0003;border:1px solid #ddd;border-top:2px solid #d00000;border-radius:6px;z-index:999;max-height:67vh;overflow-y:auto}
+#nav .coach-nav .coach-nav-panel a{display:block;font-size:14px!important;font-family:var(--body);line-height:1.3;color:#151719;text-transform:none;letter-spacing:0;box-shadow:none;padding:10px 11px;text-decoration:none;border-radius:3px;white-space:nowrap}
+#nav .coach-nav .coach-nav-panel a:hover,#nav .coach-nav .coach-nav-panel a:focus-visible{color:#cb0000;background:#f2f2f1}
+#nav .coach-nav .coach-nav-panel a:first-child{font-weight:800;border-bottom:1px solid #ddd}
+#mobile-menu .coach-nav{display:block;margin:0;color:#fff}
+#mobile-menu .coach-nav summary{font-family:var(--display);font-weight:900;text-transform:uppercase;list-style:none;cursor:pointer;font-size:clamp(23px,6.3vw,36px);line-height:1.4}
+#mobile-menu .coach-nav .coach-nav-panel{display:grid;grid-template-columns:1fr;gap:0;padding:4px 0 10px 14px}
+#mobile-menu .coach-nav .coach-nav-panel a{display:block;font-size:17px;font-family:var(--body);font-weight:600;color:#fff;text-decoration:none;line-height:1.5;padding:5px 0}
+#mobile-menu .coach-nav:not([open]) .coach-nav-panel{display:none}
+@media(min-width:1281px) and (max-width:1500px){#nav .links,#nav .kma-links{gap:9px}#nav .coach-nav summary{font-size:14px;letter-spacing:.025em}}
+@media(min-width:1501px){#nav .coach-nav summary{font-size:16px}}
+@media(max-width:1280px){#nav .links,#nav .kma-links,#nav .btn,#nav .kma-btn{display:none}#nav .menu-btn,#nav .kma-menu-btn{display:block}}
