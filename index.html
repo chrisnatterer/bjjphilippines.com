@@ -441,7 +441,7 @@ body>.strip img{height:clamp(160px,20vw,260px)}
 #pricing .flexi-offer{margin-bottom:16px;padding:18px}
 #pricing .price{padding:24px 22px}
 #pricing .prices{gap:16px}
-#team .student-ranking-shortcut{margin-top:22px;padding:16px 18px}
+#student-rankings .student-ranking-shortcut{margin-top:22px;padding:16px 18px}
 #team .compact-affiliates{margin-top:10px;padding:12px 18px}
 body>.closer{padding:clamp(52px,6vw,88px) 0}
 body>.closer h2{font-size:clamp(40px,5.5vw,78px);line-height:1.02}
@@ -457,7 +457,7 @@ body>.closer .ctas{margin-top:24px}
 @media(max-width:600px){
  body>section{padding-block:32px}body>#programs{padding-top:35px!important}body.disciplines>#programs{padding-top:105px!important}
  body>section>.wrap{padding-inline:16px}body>section .head-row{margin-bottom:18px;padding-bottom:12px}.training-feature{padding:18px}
- #team .student-ranking-shortcut,#team .compact-affiliates{padding:13px;margin-top:14px}
+ #student-rankings .student-ranking-shortcut,#team .compact-affiliates{padding:13px;margin-top:14px}
  .hero.team-slide .wrap h1{font-size:clamp(31px,8.55vw,52px)}.hero.team-slide .hero-bg{margin-bottom:17px}
  .hero.team-slide p.lead{margin:15px 0 18px}
  .hero-ranks-link{font-size:14px;margin-top:12px}
@@ -521,7 +521,8 @@ body>.statement .stats{margin-top:24px}
 #team .coach .ph{margin:0 auto;width:100%;max-width:155px;border-radius:8px;aspect-ratio:1/1}
 #team .coach h3,#team .coach .label{text-align:center}
 #team .coach .ph h3{text-align:left}
-#team .student-ranking-shortcut,#team .compact-affiliates{max-width:none}
+#student-rankings .student-ranking-shortcut,#team .compact-affiliates{max-width:none}
+#student-rankings .student-ranking-shortcut{margin-top:0}
 #pricing .price{border-radius:var(--kma-corner);padding:20px}
 #pricing .price b{font-size:40px;margin:12px 0 5px}
 #pricing .price b sup{font-size:18px;vertical-align:12px}
@@ -732,20 +733,9 @@ footer{padding-block:32px 24px}
   </div>
 </section>
 
-<!-- TEAM -->
-<section id="team" class="statement">
+<!-- STUDENT RANKINGS -->
+<section id="student-rankings" class="statement">
   <div class="wrap">
-    <div class="head-row"><h2>The coaches</h2><span class="label">Experienced instructors who guide your progress</span></div>
-    <div class="team">
-      <a class="coach" href="/coaches/stephen-kamphuis/"><div class="ph"><img src="/images/stephen-kamphuis.webp" alt=""></div><h3>Stephen</h3><span class="label">Head instructor · 5th° black</span></a>
-      <a class="coach" href="/coaches/ziggy-roces/"><div class="ph"><img src="/images/ziggy-roces.webp" alt=""></div><h3>Ziggy</h3><span class="label">BJJ black belt · Gi noon</span></a>
-      <a class="coach" href="/coaches/brendo-pudan/"><div class="ph"><img src="/images/brendo-pudan.webp" alt=""></div><h3>Brendo</h3><span class="label">BJJ black belt · No-Gi noon</span></a>
-      <a class="coach" href="/coaches/ken-menia/"><div class="ph"><img src="/images/ken-menia.webp" alt=""></div><h3>Ken</h3><span class="label">BJJ black belt · No-Gi evening</span></a>
-      <a class="coach" href="/coaches/godwin-langbayan/"><div class="ph"><img src="/images/godwin-langbayan.webp" alt=""></div><h3>Godwin</h3><span class="label">BJJ black belt · Fundamentals</span></a>
-      <a class="coach" href="/coaches/estie-liwanen/"><div class="ph"><img src="/images/estie-liwanen.webp" alt=""></div><h3>Estie</h3><span class="label">Judo</span></a>
-      <a class="coach" href="/coaches/mariane-mariano/"><div class="ph"><img src="/images/mariane-mariano.webp" alt=""></div><h3>Mariane</h3><span class="label">Coach</span></a>
-      <a class="coach" href="/about/"><div class="ph" style="display:flex;align-items:end;padding:22px"><h3 style="font-size:34px;line-height:.9">Meet<br>the whole<br><span class="red">team &rsaquo;</span></h3></div></a>
-    </div>
   <div class="student-ranking-shortcut"><div><h3>Student Rankings</h3><p>Find your belt, stripe and promotion history.</p></div><div class="rank-shortcut-links"><a class="btn btn-red" href="/roster/">Search student rankings</a><a class="btn btn-line" href="/ranks/">Browse by belt</a></div></div>
 
 </div>
@@ -855,6 +845,7 @@ footer{padding-block:32px 24px}
     document.body.classList.toggle('disciplines', programmes);
     if (programmes) window.scrollTo({top:0,behavior:'instant'});
     if (location.hash === '#gyms') { location.replace('/affiliates/'); return; }
+    if (location.hash === '#team') { location.replace('/coaches/'); return; }
     if (location.hash === '#schedule') { const d=document.getElementById('home-timetable'); if (d) d.open=true; }
   }
   window.addEventListener('hashchange', displaySection);
