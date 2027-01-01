@@ -45,6 +45,24 @@
     a.href = 'https://www.facebook.com/100065592635537/';
   });
 
+  // The coach menu is identical to the homepage (existing profiles only).
+  for (const container of [links, menu]) {
+    if (!container || container.querySelector('.coach-nav')) continue;
+    const about = container.querySelector('a[href="/about/"]');
+    if (!about) continue;
+    const template = document.createElement('template');
+    template.innerHTML = "<details class=\"coach-nav\"><summary>Coaches <span aria-hidden=\"true\">\u25be</span></summary><div class=\"coach-nav-panel\"><a href=\"/coaches/\">Meet the Coaches</a><a href=\"/coaches/stephen-kamphuis/\">Professor Stephen Kamphuis</a><a href=\"/coaches/ziggy-roces/\">Professor Ziggy Roces</a><a href=\"/coaches/brendo-pudan/\">Professor Brendo Pudan</a><a href=\"/coaches/ken-menia/\">Professor Ken Menia</a><a href=\"/coaches/godwin-langbayan/\">Professor Godwin Langbayan</a><a href=\"/coaches/estie-liwanen/\">Coach Estie Liwanen</a><a href=\"/coaches/mariane-mariano/\">Coach Mariane Mariano</a></div></details>";
+    about.after(template.content);
+  }
+  const coachDropdowns = document.querySelectorAll('.coach-nav');
+  document.addEventListener('click', event => {
+    coachDropdowns.forEach(d => { if (d.open && !d.contains(event.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') coachDropdowns.forEach(d => {
+      if (d.open) { d.open = false; d.querySelector('summary')?.focus(); }
+    });
+  });
   const open = document.getElementById('menu-toggle');
   const close = document.getElementById('menu-close');
   if (menu && open && close) {
