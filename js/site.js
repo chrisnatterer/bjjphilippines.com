@@ -10,6 +10,96 @@
 
   const menu = document.getElementById('mobile-menu');
 
+  // A visible return-to-home control on every interior page, including phones.
+  const logo = nav && nav.querySelector('.kma-logo');
+  if (logo && !nav.querySelector('.kma-back-home') && location.pathname !== '/') {
+    const brand = document.createElement('div');
+    brand.className = 'kma-brand-home';
+    const home = document.createElement('a');
+    home.className = 'kma-back-home';
+    home.href = '/';
+    home.textContent = '← Home';
+    home.setAttribute('aria-label', 'Back to homepage');
+    logo.before(brand);
+    brand.append(logo, home);
+    const style = document.createElement('style');
+    style.textContent = `
+      #nav .kma-brand-home{display:flex;align-items:center;gap:8px;flex-shrink:0}
+      #nav .kma-back-home{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:5px 8px;border:1px solid #d4d4d4;border-radius:5px;font:700 13px/1.2 var(--body);color:#151719;background:white;text-decoration:none;white-space:nowrap}
+      #nav .kma-back-home:hover,#nav .kma-back-home:focus-visible{color:#c00;border-color:#c00;outline-offset:3px}
+      @media(min-width:1281px) and (max-width:1500px){#nav .kma-brand-home .kma-logo{width:155px}}
+      @media(min-width:1501px){#nav .kma-brand-home .kma-logo{width:195px}}
+      @media(max-width:1280px){#nav .kma-brand-home .kma-logo{width:min(210px,42vw)}}
+    `;
+    document.head.append(style);
+  }
+
+
+  // Rank pages: readable names, belt labels and dates without modifying records.
+  if (/^\/(?:ranks|roster)(?:\/|$)/.test(location.pathname)) {
+    const rankStyle = document.createElement('style');
+    rankStyle.textContent = `
+      main section:is(.py-12,.py-16,.py-20,.py-24,.py-32){padding-block:30px!important}
+      main section.relative.bg-night.overflow-hidden{padding-block:26px!important}
+      main section.relative.bg-night.overflow-hidden h1{margin-bottom:8px!important;font-size:clamp(30px,3.7vw,46px)!important}
+      main .rank-hub{padding-block:24px!important}
+      main .rank-hub-card{min-height:100px!important;padding-block:14px!important}
+      main .rank-hub-grid{gap:12px!important}
+      main section.sticky{padding-block:12px!important;top:96px!important}
+      main section.sticky>div,main section.py-12>div{max-width:1060px!important}
+      main .rank-group-title{margin-top:16px;margin-bottom:9px}
+      main article[data-name] button{padding:12px 15px!important}
+      main section .bg-surface.p-4{padding:12px!important}
+      main section .space-y-8>*+*{margin-top:22px!important}
+      main .text-xs{font-size:15px!important;line-height:1.45!important}
+      main .text-sm{font-size:17px!important;line-height:1.45!important}
+      main p.font-display.font-bold.text-warm-dark,main p.font-display.font-semibold.text-warm-dark{font-size:19px!important;line-height:1.35!important;overflow-wrap:anywhere}
+      main .rank-hub-card strong{font-size:23px!important}
+      main .rank-hub-card small{font-size:17px!important;line-height:1.4}
+      main .rank-filter button,main .rank-junior-link{font-size:16px!important}
+      main .rank-order-note,main #count{font-size:16px!important}
+      main article[data-name] h3{font-size:20px!important;line-height:1.3!important;white-space:normal!important;overflow-wrap:anywhere}
+      main article[data-name] button p{font-size:17px!important;white-space:normal!important}
+      main .rank-date{font-size:17px!important;line-height:1.35!important}
+      main article[data-name] ul li{font-size:17px!important;line-height:1.5!important;flex-wrap:wrap}
+      @media(max-width:600px){
+        main section:is(.py-12,.py-16,.py-20,.py-24,.py-32){padding-block:20px!important}
+        main section.sticky{top:78px!important;padding-block:9px!important}
+        main article[data-name] button{gap:9px!important;flex-wrap:wrap!important}
+        main article[data-name] button .belt-swatch{width:30px;flex-shrink:0}
+        main article[data-name] button>div{flex-basis:calc(100% - 50px)}
+        main .rank-date{max-width:none!important;white-space:normal!important;margin-left:39px}
+        main .rank-hub-card strong{font-size:20px!important}
+        main .rank-hub-card small{font-size:16px!important}
+      }
+    `;
+    if (location.pathname.startsWith('/ranks/black-belt/')) {
+      document.body.classList.add('kma-black-ranks');
+      const orderNote = document.createElement('p');
+      orderNote.className = 'rank-degree-order';
+      orderNote.textContent = 'Black Belt, then 1st Degree, 2nd Degree and higher. Earliest recorded promotion first within each degree.';
+      const firstList = document.querySelector('main section.py-20.bg-ink > div');
+      if (firstList) {
+        const groups = Array.from(firstList.children).filter(el => el.querySelector('h2') && /^(?:Black Belt|\d+(?:st|nd|rd|th) Degree)$/.test(el.querySelector('h2').textContent.trim()));
+        const degree = el => parseInt(el.querySelector('h2').textContent, 10) || 0;
+        groups.sort((a, b) => degree(a) - degree(b));
+        groups.forEach((group, i) => {
+          group.classList.toggle('mb-16', i < groups.length - 1);
+          firstList.append(group);
+        });
+        firstList.prepend(orderNote);
+      }
+      rankStyle.textContent += `
+        .kma-black-ranks .rank-degree-order{font-size:17px;font-weight:600;color:var(--text);margin:0 0 18px}
+        .kma-black-ranks main .bg-surface.divide-y{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+        .kma-black-ranks main .bg-surface.divide-y>div{padding:12px 16px!important;border:1px solid var(--line)!important}
+        .kma-black-ranks main .bg-surface.divide-y p{overflow-wrap:anywhere}
+        @media(max-width:760px){.kma-black-ranks main .bg-surface.divide-y{grid-template-columns:1fr}}
+      `;
+    }
+    document.head.append(rankStyle);
+  }
+
   // Keep every page's navigation and footer aligned with the KMA homepage.
   function ensureNavLink(container, href, label, before, mobile) {
     if (!container || container.querySelector('a[href="' + href + '"]')) return;

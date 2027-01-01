@@ -89,9 +89,32 @@
 
   <main>
     
-<div class="pt-20">
-  
-</div>
+<section class="kma-coach-directory">
+  <h1>Meet the Coaches</h1>
+  <p>Experienced instructors who guide your progress.</p>
+  <div class="kma-coach-grid">
+    <a class="kma-coach-card" href="/coaches/stephen-kamphuis/"><img src="/images/stephen-kamphuis.webp" alt="" loading="lazy"><h2>Professor Stephen Kamphuis</h2><p>Head instructor · 5th degree black belt</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/ziggy-roces/"><img src="/images/ziggy-roces.webp" alt="" loading="lazy"><h2>Professor Ziggy Roces</h2><p>BJJ black belt · Gi noon</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/brendo-pudan/"><img src="/images/brendo-pudan.webp" alt="" loading="lazy"><h2>Professor Brendo Pudan</h2><p>BJJ black belt · No-Gi noon</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/ken-menia/"><img src="/images/ken-menia.webp" alt="" loading="lazy"><h2>Professor Ken Menia</h2><p>BJJ black belt · No-Gi evening</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/godwin-langbayan/"><img src="/images/godwin-langbayan.webp" alt="" loading="lazy"><h2>Professor Godwin Langbayan</h2><p>BJJ black belt · Fundamentals</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/estie-liwanen/"><img src="/images/estie-liwanen.webp" alt="" loading="lazy"><h2>Coach Estie Liwanen</h2><p>Judo</p><span>View profile ›</span></a>
+    <a class="kma-coach-card" href="/coaches/mariane-mariano/"><img src="/images/mariane-mariano.webp" alt="" loading="lazy"><h2>Coach Mariane Mariano</h2><p>Coach</p><span>View profile ›</span></a>
+  </div>
+</section>
+<style>
+.kma-coach-directory{max-width:1100px;margin:auto;padding:125px 22px 42px;color:#151719}
+.kma-coach-directory h1{font:900 clamp(32px,4vw,48px)/1.15 var(--display);margin:0 0 8px}
+.kma-coach-directory>p{font-size:17px;margin-bottom:24px;color:#555}
+.kma-coach-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kma-coach-card{display:block;padding:14px;background:#fff;color:#151719;border:1px solid #ddd;border-radius:10px;text-decoration:none;text-align:center}
+.kma-coach-card img{display:block;width:100%;max-width:155px;aspect-ratio:1;object-fit:cover;object-position:center 40%;border-radius:8px;margin:0 auto 12px}
+.kma-coach-card h2{font:800 18px/1.2 var(--display);margin:0 0 6px}
+.kma-coach-card p{font-size:14px;line-height:1.4;color:#555;margin:0 0 8px}
+.kma-coach-card span{font-size:14px;color:#c00;font-weight:700}
+.kma-coach-card:hover,.kma-coach-card:focus-visible{border-color:#c00;outline-offset:3px}
+@media(max-width:760px){.kma-coach-directory{padding:105px 16px 28px}.kma-coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kma-coach-card{padding:10px}.kma-coach-card h2{font-size:16px}}
+</style>
 
   </main>
   <footer class="kma-footer">
