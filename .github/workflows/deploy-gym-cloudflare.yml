@@ -28,8 +28,9 @@ jobs:
         with:
           ref: main
 
-      - name: Version the shared navigation script
+      - name: Apply shared footer branding and version navigation
         run: |
+          find . -name '*.html' -type f -exec sed -i 's/Part of the international Team Fabricio BJJ family\./Part of the Fabricio International Team (FIT) family./g' {} +
           JS_VERSION="$(sha256sum js/site.js | cut -c1-12)"
           find . -name '*.html' -type f -exec sed -i "s|src=\"/js/site.js\"|src=\"/js/site.js?v=$JS_VERSION\"|g" {} +
 
