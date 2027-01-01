@@ -137,6 +137,11 @@
       p.textContent = p.textContent.replace('Part of the international Team Fabricio BJJ family.', 'Part of the Fabricio International Team (FIT) family.');
     }
   });
+  document.querySelectorAll('footer p').forEach(p => {
+    if (p.textContent.includes('Part of the Fabricio International Team (FIT) family.')) {
+      p.textContent = p.textContent.replace("Makati's home for Brazilian Jiu Jitsu, Muay Thai, Judo and more. ", '').replace('Martial arts, fitness and wellness for kids, teens and adults in Makati and Mandaluyong. ', '');
+    }
+  });
   document.querySelectorAll('footer a.kma-logo').forEach(a => {
     a.classList.remove('kma-logo');
     a.setAttribute('aria-label','KMA Fitness Academy home');
