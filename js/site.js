@@ -77,12 +77,12 @@
       document.body.classList.add('kma-black-ranks');
       const orderNote = document.createElement('p');
       orderNote.className = 'rank-degree-order';
-      orderNote.textContent = 'Black Belt, then 1st Degree, 2nd Degree and higher. Earliest recorded promotion first within each degree.';
+      orderNote.textContent = 'Highest degree first. Earliest recorded promotion first within each degree.';
       const firstList = document.querySelector('main section.py-20.bg-ink > div');
       if (firstList) {
         const groups = Array.from(firstList.children).filter(el => el.querySelector('h2') && /^(?:Black Belt|\d+(?:st|nd|rd|th) Degree)$/.test(el.querySelector('h2').textContent.trim()));
         const degree = el => parseInt(el.querySelector('h2').textContent, 10) || 0;
-        groups.sort((a, b) => degree(a) - degree(b));
+        groups.sort((a, b) => degree(b) - degree(a));
         groups.forEach((group, i) => {
           group.classList.toggle('mb-16', i < groups.length - 1);
           firstList.append(group);
@@ -97,6 +97,35 @@
         @media(max-width:760px){.kma-black-ranks main .bg-surface.divide-y{grid-template-columns:1fr}}
       `;
     }
+    // Match the established roster branding on every ranking page; keep the existing top menu.
+    if (location.pathname.startsWith('/ranks/')) {
+      const heading = document.querySelector('main h1');
+      if (heading && !heading.closest('.rank-diamond-row')) {
+        const brand = document.createElement('div');
+        brand.className = 'rank-diamond-row';
+        const left = document.createElement('img');
+        left.src = '/images/kamphuis-fabricio-logo.jpg'; left.alt = 'Kamphuis–Fabricio Jiu-Jitsu Philippines';
+        const right = document.createElement('img');
+        right.src = '/images/fit-jiujitsu-logo.jpg'; right.alt = 'FIT Jiu-Jitsu';
+        right.className = 'rank-diamond-fit';
+        heading.before(brand); brand.append(left, heading, right);
+      }
+    }
+    rankStyle.textContent += `
+      .rank-diamond-row{display:grid;grid-template-columns:118px minmax(0,1fr) 118px;align-items:center;gap:14px;max-width:750px;margin:0 auto 8px;text-align:center}
+      .rank-diamond-row img{width:118px;height:118px;object-fit:contain;background:transparent;border-radius:0;display:block;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+      .rank-diamond-row img.rank-diamond-fit{object-fit:cover;object-position:center;clip-path:polygon(50% 7%,93% 50%,50% 93%,7% 50%);transform:scale(1.16)}
+      .roster-brand-row{grid-template-columns:118px minmax(0,1fr) 136px!important}
+      .roster-brand-logo{background:transparent!important;border-radius:0!important;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+      .roster-brand-logo.fit-roster-logo{clip-path:polygon(50% 7%,93% 50%,50% 93%,7% 50%)}
+      .rank-diamond-row h1{margin:0!important;min-width:0;line-height:1.08!important}
+      .rank-hub .rank-hub-kicker,.rank-hub .rank-hub-lead{text-align:center;margin-inline:auto}
+      .rank-hub-card:first-child .rank-hub-swatch i{width:15px!important;background:#c92325}
+      .kma-black-ranks main section:first-child .bg-red-700{width:18px!important}
+      .belt-swatch.black .stripe-zone{min-width:15px;padding:0 2px;background:#c92325;justify-content:center;box-sizing:border-box}
+      .belt-swatch.black .stripe-zone span{flex-shrink:1}
+      @media(max-width:600px){.roster-brand-row{grid-template-columns:66px minmax(0,1fr) 76px!important}.rank-diamond-row{grid-template-columns:66px minmax(0,1fr) 66px;gap:8px}.rank-diamond-row img{width:66px;height:66px}.rank-diamond-row h1{font-size:clamp(23px,6.4vw,32px)!important}}
+    `;
     document.head.append(rankStyle);
   }
 
